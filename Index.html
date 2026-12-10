@@ -1,0 +1,2465 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COOKING MATH ADVENTURE: MASTER OF FUNCTIONS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FFF8EE;
+      --warm-orange: #FF7A2F;
+      --tomato-red: #EF4444;
+      --butter-yellow: #FBBF24;
+      --mint-green: #10B981;
+      --cocoa-dark: #3B2314;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--cocoa-dark);
+      background-image:
+        radial-gradient(#FDE68A 1.5px, transparent 1.5px),
+        radial-gradient(#FED7AA 1.5px, #FFF8EE 1.5px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Animasi Dapur */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes steamRise {
+      0% { transform: translateY(6px) scale(0.85); opacity: 0; }
+      50% { opacity: 0.75; }
+      100% { transform: translateY(-18px) scale(1.2); opacity: 0; }
+    }
+
+    @keyframes flameFlicker {
+      0%, 100% { transform: scaleY(1) skewX(0deg); }
+      25% { transform: scaleY(1.12) skewX(-3deg); }
+      50% { transform: scaleY(0.92) skewX(3deg); }
+      75% { transform: scaleY(1.08) skewX(-2deg); }
+    }
+
+    @keyframes chefBounce {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      30% { transform: translateY(-10px) rotate(-3deg); }
+      60% { transform: translateY(-4px) rotate(3deg); }
+    }
+
+    @keyframes potBubble {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-1.5deg) scale(1.02); }
+      75% { transform: rotate(1.5deg) scale(1.02); }
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.9); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .animate-float { animation: floatSlow 3.2s ease-in-out infinite; }
+    .animate-steam-1 { animation: steamRise 2.2s ease-out infinite; }
+    .animate-steam-2 { animation: steamRise 2.2s ease-out 0.7s infinite; }
+    .animate-steam-3 { animation: steamRise 2.2s ease-out 1.4s infinite; }
+    .animate-flame { transform-origin: bottom center; animation: flameFlicker 0.65s ease-in-out infinite; }
+    .animate-chef-happy { animation: chefBounce 0.7s ease-in-out 2; }
+    .animate-pot-cook { animation: potBubble 0.5s ease-in-out infinite; }
+    .animate-pop { animation: popIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    /* Gaya Tombol Game 3D */
+    .btn-game {
+      transition: all 0.15s ease;
+      box-shadow: 0 5px 0 rgba(59, 35, 20, 0.22);
+    }
+    .btn-game:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 rgba(59, 35, 20, 0.25);
+    }
+    .btn-game:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 rgba(59, 35, 20, 0.25);
+    }
+
+    /* Scrollbar rapi */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #FEF3C7; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb { background: #F59E0B; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #D97706; }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-amber-300 selection:text-amber-950">
+
+  <!-- TOP NAVBAR -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b-4 border-amber-300 shadow-sm no-print">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 cursor-pointer" onclick="goHome()">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center text-white shadow-md text-xl">
+          👨‍🍳
+        </div>
+        <div>
+          <h1 class="font-display font-bold text-sm sm:text-lg leading-tight text-amber-950">
+            COOKING MATH ADVENTURE
+          </h1>
+          <p class="text-[11px] sm:text-xs font-bold text-orange-600 tracking-wide">MASTER OF FUNCTIONS</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Info Pemain & Skor Singkat -->
+        <div id="nav-stats" class="hidden items-center gap-2 bg-amber-100/90 border-2 border-amber-300 px-3 py-1 rounded-2xl text-xs sm:text-sm font-bold text-amber-950">
+          <span>🧑‍🍳 <span id="nav-player-name">Chef</span></span>
+          <span class="text-amber-400">|</span>
+          <span class="text-emerald-700">⭐ <span id="nav-score">0</span>/100</span>
+        </div>
+
+        <!-- Tombol Audio -->
+        <button id="btn-sound" onclick="toggleSound()" title="Suara Efek Dapur"
+          class="p-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 border-2 border-amber-300 text-amber-900 transition">
+          <span id="sound-icon">🔊</span>
+        </button>
+
+        <!-- Tombol Menu Utama -->
+        <button id="btn-nav-menu" onclick="showScreen('menu')"
+          class="hidden px-3 py-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-display font-semibold text-xs sm:text-sm shadow">
+          🍳 Dapur Level
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-8">
+
+    <!-- ==================== 1. HALAMAN PEMBUKA ==================== -->
+    <section id="screen-intro" class="animate-pop">
+      <div class="bg-white rounded-3xl border-4 border-amber-300 shadow-xl overflow-hidden">
+        <!-- Banner Atas -->
+        <div class="bg-gradient-to-r from-orange-500 via-amber-500 to-red-500 p-6 sm:p-8 text-white relative overflow-hidden">
+          <div class="max-w-3xl mx-auto text-center relative z-10">
+            <span class="inline-block bg-white/25 backdrop-blur-sm text-white font-bold text-xs sm:text-sm px-4 py-1.5 rounded-full mb-3 border border-white/40">
+              🍽️ GAME EDUKASI MATEMATIKA INTERAKTIF • KELAS X / XI SMA
+            </span>
+            <h1 class="font-display font-bold text-2xl sm:text-4xl md:text-5xl drop-shadow-md leading-tight">
+              COOKING MATH ADVENTURE:<br/>
+              <span class="text-yellow-200">MASTER OF FUNCTIONS</span>
+            </h1>
+            <p class="mt-3 text-sm sm:text-base text-amber-50 font-medium max-w-2xl mx-auto">
+              Jadilah Koki Matematika terbaik! Taklukkan 6 stasiun resep rahasia—mulai dari Kaldu Konstanta hingga Kue Akar Irasional—untuk meraih gelar <strong>Master Chef of Functions</strong>!
+            </p>
+          </div>
+        </div>
+
+        <!-- Konten Utama Halaman Pembuka -->
+        <div class="p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
+          <!-- Ilustrasi SVG Dapur Kartun Modern -->
+          <div class="lg:col-span-6 flex flex-col items-center">
+            <div class="w-full max-w-md bg-gradient-to-b from-sky-100 via-amber-50 to-orange-100 rounded-3xl p-4 border-4 border-amber-200 shadow-inner">
+              <svg viewBox="0 0 420 290" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+                <!-- Dinding Ubin Dapur -->
+                <rect x="10" y="10" width="400" height="210" rx="20" fill="#FEF3C7" stroke="#FCD34D" stroke-width="3"/>
+                <line x1="10" y1="70" x2="410" y2="70" stroke="#FDE68A" stroke-width="2"/>
+                <line x1="10" y1="130" x2="410" y2="130" stroke="#FDE68A" stroke-width="2"/>
+                <line x1="110" y1="10" x2="110" y2="210" stroke="#FDE68A" stroke-width="2"/>
+                <line x1="210" y1="10" x2="210" y2="210" stroke="#FDE68A" stroke-width="2"/>
+                <line x1="310" y1="10" x2="310" y2="210" stroke="#FDE68A" stroke-width="2"/>
+
+                <!-- Rak Bumbu & Simbol Fungsi -->
+                <rect x="32" y="34" width="110" height="10" rx="5" fill="#D97706"/>
+                <rect x="44" y="16" width="22" height="18" rx="4" fill="#EF4444"/>
+                <text x="55" y="29" text-anchor="middle" fill="white" font-size="10" font-weight="bold">f(x)</text>
+                <rect x="74" y="14" width="24" height="20" rx="4" fill="#10B981"/>
+                <text x="86" y="28" text-anchor="middle" fill="white" font-size="10" font-weight="bold">x²</text>
+                <rect x="106" y="18" width="22" height="16" rx="4" fill="#3B82F6"/>
+                <text x="117" y="30" text-anchor="middle" fill="white" font-size="10" font-weight="bold">√x</text>
+
+                <!-- Jam Dinding Dapur -->
+                <circle cx="355" cy="48" r="24" fill="white" stroke="#F59E0B" stroke-width="4"/>
+                <line x1="355" y1="48" x2="355" y2="34" stroke="#3B2314" stroke-width="3" stroke-linecap="round"/>
+                <line x1="355" y1="48" x2="367" y2="48" stroke="#EF4444" stroke-width="2.5" stroke-linecap="round"/>
+
+                <!-- Karakter Koki Ramah -->
+                <g class="animate-float">
+                  <!-- Badan Koki -->
+                  <path d="M165 210 C165 162, 245 162, 245 210 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="3"/>
+                  <!-- Syal Merah Koki -->
+                  <path d="M190 168 L205 182 L220 168 Z" fill="#EF4444"/>
+                  <!-- Kancing Baju -->
+                  <circle cx="205" cy="192" r="3" fill="#F59E0B"/>
+                  <circle cx="205" cy="203" r="3" fill="#F59E0B"/>
+                  <!-- Kepala -->
+                  <circle cx="205" cy="134" r="32" fill="#FDBA74" stroke="#EA580C" stroke-width="2.5"/>
+                  <!-- Pipi Merona -->
+                  <ellipse cx="187" cy="141" rx="5" ry="3" fill="#FB7185" opacity="0.6"/>
+                  <ellipse cx="223" cy="141" rx="5" ry="3" fill="#FB7185" opacity="0.6"/>
+                  <!-- Mata & Senyum -->
+                  <circle cx="194" cy="130" r="3.5" fill="#3B2314"/>
+                  <circle cx="216" cy="130" r="3.5" fill="#3B2314"/>
+                  <path d="M196 144 Q205 153 214 144" fill="none" stroke="#3B2314" stroke-width="3" stroke-linecap="round"/>
+                  <!-- Topi Koki -->
+                  <path d="M174 108 C164 90, 182 72, 195 80 C200 66, 215 66, 218 80 C232 72, 246 90, 236 108 Z" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2.5"/>
+                  <rect x="176" y="102" width="58" height="12" rx="4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2"/>
+                </g>
+
+                <!-- Meja Dapur & Oven -->
+                <rect x="15" y="205" width="390" height="75" rx="14" fill="#F97316" stroke="#C2410C" stroke-width="3"/>
+                <rect x="15" y="205" width="390" height="14" rx="6" fill="#FED7AA"/>
+
+                <!-- Oven di Kiri -->
+                <rect x="35" y="226" width="95" height="46" rx="8" fill="#334155" stroke="#1E293B" stroke-width="2.5"/>
+                <rect x="46" y="234" width="73" height="28" rx="4" fill="#FDE047" opacity="0.85"/>
+                <circle cx="55" cy="222" r="3" fill="#EF4444"/>
+                <circle cx="67" cy="222" r="3" fill="#10B981"/>
+
+                <!-- Kompor & Panci Mendidih di Kanan -->
+                <rect x="275" y="198" width="95" height="10" rx="4" fill="#475569"/>
+                <!-- Api Kompor -->
+                <path d="M298 198 Q304 182 310 198 Q316 178 322 198 Q328 182 334 198 Z" fill="#EF4444" class="animate-flame"/>
+                <!-- Panci -->
+                <rect x="283" y="162" width="78" height="34" rx="8" fill="#64748B" stroke="#334155" stroke-width="2.5"/>
+                <rect x="273" y="170" width="10" height="6" rx="3" fill="#334155"/>
+                <rect x="361" y="170" width="10" height="6" rx="3" fill="#334155"/>
+                <!-- Uap Masakan -->
+                <circle cx="305" cy="148" r="6" fill="white" class="animate-steam-1"/>
+                <circle cx="322" cy="144" r="8" fill="white" class="animate-steam-2"/>
+                <circle cx="338" cy="149" r="5" fill="white" class="animate-steam-3"/>
+
+                <!-- Bahan Makanan di Meja (Tomat & Wortel) -->
+                <circle cx="165" cy="196" r="10" fill="#EF4444"/>
+                <path d="M165 186 L162 181 M165 186 L168 181" stroke="#15803D" stroke-width="2"/>
+                <path d="M185 202 L212 193 L214 202 Z" fill="#FB923C"/>
+                <path d="M213 197 L220 194 M213 198 L220 201" stroke="#16A34A" stroke-width="2"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Form Nama Pemain & Tombol Aksi -->
+          <div class="lg:col-span-6 space-y-5">
+            <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-5">
+              <label for="input-player-name" class="block font-display font-bold text-lg text-amber-950 mb-2">
+                🧑‍🍳 Masukkan Nama Koki Anda:
+              </label>
+              <input
+                type="text"
+                id="input-player-name"
+                maxlength="32"
+                placeholder="Contoh: Chef Alif / Chef Nadia..."
+                class="w-full px-4 py-3.5 rounded-2xl border-2 border-amber-300 focus:border-orange-500 focus:ring-4 focus:ring-orange-200 outline-none font-bold text-base sm:text-lg text-amber-950 bg-white placeholder:text-amber-400"
+              />
+              <p id="name-error" class="hidden text-red-600 text-xs font-bold mt-2">
+                ⚠️ Silakan masukkan nama koki terlebih dahulu sebelum masuk ke dapur!
+              </p>
+            </div>
+
+            <!-- Tombol Mulai & Petunjuk -->
+            <div class="flex flex-col sm:flex-row gap-3">
+              <button onclick="startGame()"
+                class="btn-game flex-1 bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-600 hover:to-green-700 text-white font-display font-bold text-lg sm:text-xl py-4 px-6 rounded-2xl flex items-center justify-center gap-2">
+                <span>🔥 MULAI BERMAIN</span>
+              </button>
+
+              <button onclick="toggleInstructions(true)"
+                class="btn-game bg-amber-400 hover:bg-amber-500 text-amber-950 font-display font-bold text-base sm:text-lg py-4 px-5 rounded-2xl flex items-center justify-center gap-2">
+                <span>📖 Petunjuk</span>
+              </button>
+            </div>
+
+            <!-- Info Progres Tersimpan -->
+            <div id="saved-progress-banner" class="hidden bg-sky-50 border-2 border-sky-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+              <div class="text-xs sm:text-sm text-sky-900">
+                <p class="font-bold">💾 Progres Dapur Ditemukan!</p>
+                <p id="saved-progress-desc" class="text-sky-700"></p>
+              </div>
+              <button onclick="resumeSavedGame()"
+                class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-display font-bold text-xs sm:text-sm shadow">
+                Lanjutkan Progres →
+              </button>
+            </div>
+
+            <!-- Ringkasan Materi 6 Level -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-1">
+              <div class="bg-orange-50 border border-orange-200 rounded-xl p-2.5 text-xs font-bold text-orange-900 flex items-center gap-2">
+                <span>🍲</span> <span>1. F. Konstanta</span>
+              </div>
+              <div class="bg-orange-50 border border-orange-200 rounded-xl p-2.5 text-xs font-bold text-orange-900 flex items-center gap-2">
+                <span>🥪</span> <span>2. F. Linear</span>
+              </div>
+              <div class="bg-orange-50 border border-orange-200 rounded-xl p-2.5 text-xs font-bold text-orange-900 flex items-center gap-2">
+                <span>🥞</span> <span>3. F. Kuadrat</span>
+              </div>
+              <div class="bg-orange-50 border border-orange-200 rounded-xl p-2.5 text-xs font-bold text-orange-900 flex items-center gap-2">
+                <span>🍞</span> <span>4. F. Eksponen</span>
+              </div>
+              <div class="bg-orange-50 border border-orange-200 rounded-xl p-2.5 text-xs font-bold text-orange-900 flex items-center gap-2">
+                <span>🍜</span> <span>5. F. Rasional</span>
+              </div>
+              <div class="bg-orange-50 border border-orange-200 rounded-xl p-2.5 text-xs font-bold text-orange-900 flex items-center gap-2">
+                <span>🍰</span> <span>6. F. Irasional</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODAL PETUNJUK PERMAINAN ==================== -->
+    <div id="modal-instructions" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="bg-white rounded-3xl border-4 border-amber-400 max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl animate-pop">
+        <div class="flex items-center justify-between border-b-2 border-amber-200 pb-4 mb-4">
+          <h2 class="font-display font-bold text-2xl text-amber-950 flex items-center gap-2">
+            📖 Petunjuk Bermain Dapur Fungsi
+          </h2>
+          <button onclick="toggleInstructions(false)" class="w-9 h-9 rounded-full bg-red-100 hover:bg-red-200 text-red-600 font-bold text-lg">✕</button>
+        </div>
+
+        <div class="space-y-4 text-sm sm:text-base text-amber-950">
+          <div class="bg-amber-50 p-4 rounded-2xl border border-amber-200">
+            <h3 class="font-display font-bold text-orange-600 mb-1">🎯 Misi Utama</h3>
+            <p>Selesaikan <strong>6 Level Stasiun Memasak</strong> secara berurutan (30 soal total) untuk mengumpulkan skor hingga <strong>100 poin</strong> dan meraih gelar <strong>Master Chef of Functions</strong>.</p>
+          </div>
+
+          <div class="bg-emerald-50 p-4 rounded-2xl border border-emerald-200">
+            <h3 class="font-display font-bold text-emerald-700 mb-1">🧮 Sistem Penilaian (Total 100 Poin)</h3>
+            <ul class="list-disc pl-5 space-y-1">
+              <li><strong>20 Soal Pilihan Ganda (A–E):</strong> Setiap jawaban benar bernilai <strong>3 poin</strong> (maksimal 60 poin).</li>
+              <li><strong>10 Soal Essay (Uraian):</strong> Setiap soal dinilai menggunakan <strong>Rubrik Penilaian 0–4 poin</strong> (maksimal 40 poin). Anda dapat memeriksa kembali jawaban sebelum menguncinya!</li>
+            </ul>
+          </div>
+
+          <div class="bg-orange-50 p-4 rounded-2xl border border-orange-200">
+            <h3 class="font-display font-bold text-orange-700 mb-1">🏆 Predikat Gelar Koki</h3>
+            <div class="grid grid-cols-2 gap-2 mt-2 text-xs sm:text-sm font-bold">
+              <div class="bg-white p-2 rounded-xl border border-amber-300">👑 90 – 100 : Master Chef</div>
+              <div class="bg-white p-2 rounded-xl border border-amber-300">🥇 80 – 89 : Chef Hebat</div>
+              <div class="bg-white p-2 rounded-xl border border-amber-300">🥈 70 – 79 : Chef Berkembang</div>
+              <div class="bg-white p-2 rounded-xl border border-amber-300">🥄 &lt; 70 : Chef Pemula</div>
+            </div>
+          </div>
+
+          <div class="bg-sky-50 p-4 rounded-2xl border border-sky-200">
+            <h3 class="font-display font-bold text-sky-700 mb-1">📝 Refleksi & Sertifikat</h3>
+            <p>Setelah menamatkan seluruh 6 level, isi <strong>8 Pertanyaan Refleksi</strong> untuk membuka <strong>Sertifikat Hasil Akhir</strong> Anda.</p>
+          </div>
+        </div>
+
+        <div class="mt-6 text-right">
+          <button onclick="toggleInstructions(false)"
+            class="btn-game bg-orange-500 hover:bg-orange-600 text-white font-display font-bold px-6 py-3 rounded-2xl">
+            Siap Memasak! 👨‍🍳
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 2. MENU UTAMA (PETA 6 LEVEL DAPUR) ==================== -->
+    <section id="screen-menu" class="hidden animate-pop space-y-6">
+      <!-- Header Status Progres Keseluruhan -->
+      <div class="bg-white rounded-3xl border-4 border-amber-300 p-5 sm:p-6 shadow-lg">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-orange-600 bg-orange-100 px-3 py-1 rounded-full">
+              Peta Stasiun Dapur Matematika
+            </span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-amber-950 mt-1">
+              Halo, <span id="menu-player-name" class="text-orange-600">Chef</span>! Pilih Stasiun Memasak
+            </h2>
+            <p class="text-sm text-amber-800 mt-0.5">
+              Selesaikan setiap resep fungsi secara berurutan untuk membuka dapur berikutnya.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl px-4 py-2.5 text-center">
+              <div class="text-xs font-bold text-amber-700">Skor Saat Ini</div>
+              <div class="font-display font-bold text-2xl text-emerald-600"><span id="menu-total-score">0</span> <span class="text-sm text-amber-800">/ 100</span></div>
+            </div>
+            <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl px-4 py-2.5 text-center">
+              <div class="text-xs font-bold text-amber-700">Level Selesai</div>
+              <div class="font-display font-bold text-2xl text-orange-600"><span id="menu-levels-done">0</span> <span class="text-sm text-amber-800">/ 6</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Progress Bar Keseluruhan -->
+        <div class="mt-5">
+          <div class="flex justify-between text-xs font-bold text-amber-900 mb-1.5">
+            <span>Progres Perjalanan Master Chef</span>
+            <span id="menu-progress-pct">0%</span>
+          </div>
+          <div class="w-full h-4 bg-amber-100 rounded-full overflow-hidden border border-amber-300 p-0.5">
+            <div id="menu-progress-bar" class="h-full bg-gradient-to-r from-orange-500 via-amber-400 to-emerald-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Banner Lanjut ke Refleksi jika semua level selesai -->
+        <div id="all-levels-complete-banner" class="hidden mt-5 bg-gradient-to-r from-emerald-500 to-teal-600 text-white rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-md">
+          <div class="flex items-center gap-3">
+            <span class="text-3xl sm:text-4xl">🎉</span>
+            <div>
+              <h3 class="font-display font-bold text-lg sm:text-xl">Semua 6 Resep Fungsi Telah Matang!</h3>
+              <p class="text-xs sm:text-sm text-emerald-100">Lanjutkan ke tahap Refleksi untuk melihat Predikat & Sertifikat Master Chef Anda.</p>
+            </div>
+          </div>
+          <button onclick="goToReflectionOrResult()"
+            class="btn-game bg-yellow-300 hover:bg-yellow-400 text-amber-950 font-display font-bold px-5 py-3 rounded-2xl whitespace-nowrap">
+            📝 Lanjut Refleksi & Hasil →
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid 6 Level Dapur -->
+      <div id="levels-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Kartu level dirender via JavaScript -->
+      </div>
+    </section>
+
+    <!-- ==================== 3. HALAMAN GAMEPLAY LEVEL ==================== -->
+    <section id="screen-game" class="hidden animate-pop space-y-5">
+      <!-- Top Bar Level -->
+      <div class="bg-white rounded-3xl border-4 border-amber-300 p-4 sm:p-5 shadow-md flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <button onclick="confirmExitLevel()" class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 border-2 border-amber-300 font-bold text-xs sm:text-sm text-amber-950">
+            ← Kembali
+          </button>
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="game-level-badge" class="text-xs font-extrabold bg-orange-500 text-white px-2.5 py-0.5 rounded-full">LEVEL 1</span>
+              <span id="game-question-type-badge" class="text-xs font-extrabold bg-sky-100 text-sky-800 px-2.5 py-0.5 rounded-full">Pilihan Ganda • 3 Poin</span>
+            </div>
+            <h2 id="game-level-title" class="font-display font-bold text-lg sm:text-xl text-amber-950 mt-0.5">
+              Fungsi Konstanta: Kaldu Dasar
+            </h2>
+          </div>
+        </div>
+
+        <!-- Progres Soal di Level Ini -->
+        <div class="flex items-center gap-3">
+          <div class="text-right">
+            <div class="text-xs font-bold text-amber-700">Soal ke-</div>
+            <div class="font-display font-bold text-lg text-amber-950">
+              <span id="game-q-current">1</span> / <span id="game-q-total">5</span>
+            </div>
+          </div>
+          <div id="game-q-dots" class="flex gap-1.5"></div>
+        </div>
+      </div>
+
+      <!-- Area Utama Gameplay (2 Kolom pada Desktop: Visual Dapur & Kartu Soal) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+        <!-- Kolom Kiri: Visual Dapur Interaktif & Animasi Memasak -->
+        <div class="lg:col-span-4 bg-white rounded-3xl border-4 border-amber-300 p-5 shadow-lg flex flex-col items-center text-center">
+          <div id="kitchen-stage" class="w-full bg-gradient-to-b from-amber-50 to-orange-100 rounded-2xl p-4 border-2 border-amber-200 relative overflow-hidden">
+            <!-- Status Koki -->
+            <div class="inline-flex items-center gap-1.5 bg-white/90 px-3 py-1 rounded-full text-xs font-bold text-amber-900 border border-amber-300 mb-2">
+              <span id="chef-mood-icon">👨‍🍳</span>
+              <span id="chef-mood-text">Siap meracik rumus!</span>
+            </div>
+
+            <!-- Ilustrasi Makanan Level & Kompor Animasi -->
+            <div id="game-food-illustration" class="my-2 flex justify-center">
+              <!-- SVG Makanan dirender dinamis sesuai level -->
+            </div>
+
+            <!-- Kompor & Api Animasi -->
+            <div class="mt-1 flex flex-col items-center">
+              <div class="flex gap-2 items-end h-6">
+                <span class="inline-block w-3 h-5 bg-orange-500 rounded-t-full animate-flame"></span>
+                <span class="inline-block w-4 h-6 bg-red-500 rounded-t-full animate-flame"></span>
+                <span class="inline-block w-3 h-5 bg-amber-400 rounded-t-full animate-flame"></span>
+              </div>
+              <div class="w-40 h-3 bg-slate-700 rounded-full shadow"></div>
+            </div>
+          </div>
+
+          <!-- Ringkasan Materi Singkat (Kartu Resep Bantuan) -->
+          <div class="w-full mt-4 bg-amber-50 rounded-2xl border-2 border-amber-200 p-4 text-left">
+            <h4 class="font-display font-bold text-sm text-orange-700 flex items-center gap-1.5 mb-1">
+              <span>📜</span> Catatan Resep Materi:
+            </h4>
+            <p id="game-formula-hint" class="text-xs sm:text-sm text-amber-950 leading-relaxed font-medium">
+              f(x) = c, dengan c adalah bilangan konstanta.
+            </p>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Kartu Soal Interaktif -->
+        <div class="lg:col-span-8 bg-white rounded-3xl border-4 border-amber-300 p-5 sm:p-7 shadow-lg">
+          <!-- Teks Soal -->
+          <div class="bg-amber-50/80 border-2 border-amber-200 rounded-2xl p-4 sm:p-5 mb-5">
+            <span class="inline-block text-xs font-extrabold text-orange-700 bg-orange-100 px-2.5 py-1 rounded-lg mb-2">
+              TANTANGAN RESEP #<span id="question-global-num">1</span>
+            </span>
+            <div id="question-text" class="text-base sm:text-lg font-bold text-amber-950 leading-relaxed">
+              Memuat soal...
+            </div>
+          </div>
+
+          <!-- AREA PILIHAN GANDA (A, B, C, D, E) -->
+          <div id="mc-area" class="space-y-2.5">
+            <!-- Opsi A-E dirender via JS -->
+          </div>
+
+          <!-- AREA SOAL ESSAY (URAIAN) -->
+          <div id="essay-area" class="hidden space-y-4">
+            <div>
+              <label for="essay-input" class="block font-display font-bold text-sm sm:text-base text-amber-950 mb-1.5">
+                ✍️ Tuliskan Langkah & Jawaban Akhir Anda:
+              </label>
+              <textarea
+                id="essay-input"
+                rows="4"
+                placeholder="Tuliskan cara penyelesaian dan hasil akhir Anda di sini dengan jelas..."
+                class="w-full p-4 rounded-2xl border-2 border-amber-300 focus:border-orange-500 focus:ring-4 focus:ring-orange-100 outline-none font-medium text-sm sm:text-base text-amber-950 bg-amber-50/30"
+              ></textarea>
+            </div>
+
+            <!-- Panel Konfirmasi / Periksa Kembali Jawaban Essay -->
+            <div id="essay-review-box" class="hidden bg-sky-50 border-2 border-sky-300 rounded-2xl p-4">
+              <p class="font-display font-bold text-sky-900 text-sm sm:text-base">
+                🔍 Periksa Kembali Jawaban Anda!
+              </p>
+              <p class="text-xs sm:text-sm text-sky-800 mt-1">
+                Apakah Anda sudah yakin dengan langkah perhitungan dan jawaban akhir di atas? Jika sudah yakin, klik <strong>"Kunci & Nilai Jawaban"</strong> untuk melihat kunci jawaban serta rubrik penilaian.
+              </p>
+            </div>
+
+            <!-- Panel Kunci Jawaban & Rubrik Penilaian Essay (Muncul setelah dikunci) -->
+            <div id="essay-rubric-box" class="hidden bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-4 sm:p-5 space-y-4">
+              <div>
+                <h4 class="font-display font-bold text-emerald-900 text-base flex items-center gap-1.5">
+                  <span>✅</span> Kunci Jawaban & Pembahasan Resmi:
+                </h4>
+                <div id="essay-official-answer" class="mt-2 bg-white p-3.5 rounded-xl border border-emerald-200 text-sm text-amber-950 leading-relaxed font-medium"></div>
+              </div>
+
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <h4 class="font-display font-bold text-amber-950 text-sm sm:text-base">
+                    📋 Rubrik Penilaian Essay (0 – 4 Poin):
+                  </h4>
+                  <span id="essay-auto-suggestion" class="text-xs font-bold bg-amber-200 text-amber-950 px-2.5 py-1 rounded-full">
+                    Saran Sistem: 4 Poin
+                  </span>
+                </div>
+                <p class="text-xs text-amber-800 mb-2.5">
+                  Bandingkan jawaban Anda dengan kunci di atas, lalu pilih skor rubrik yang paling sesuai dengan kelengkapan jawaban Anda:
+                </p>
+                <div id="rubric-options" class="grid grid-cols-1 gap-2">
+                  <!-- Opsi rubrik 4, 3, 2, 1, 0 dirender via JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FEEDBACK PILIHAN GANDA (BENAR / SALAH + PEMBAHASAN) -->
+          <div id="mc-feedback-box" class="hidden mt-5 rounded-2xl p-4 sm:p-5 border-2">
+            <div class="flex items-start gap-3">
+              <div id="mc-feedback-icon" class="text-3xl">🎉</div>
+              <div class="flex-1">
+                <h4 id="mc-feedback-title" class="font-display font-bold text-lg">Luar Biasa!</h4>
+                <p id="mc-feedback-subtitle" class="text-sm font-semibold mt-0.5"></p>
+                <div class="mt-3 bg-white/90 rounded-xl p-3.5 border border-black/10 text-xs sm:text-sm text-amber-950 leading-relaxed">
+                  <span class="font-extrabold text-orange-700 block mb-1">💡 Pembahasan Resep:</span>
+                  <div id="mc-feedback-explanation"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TOMBOL AKSI SOAL -->
+          <div class="mt-6 pt-4 border-t-2 border-amber-100 flex flex-wrap items-center justify-between gap-3">
+            <div id="game-helper-msg" class="text-xs sm:text-sm font-bold text-amber-700">
+              Pilih salah satu jawaban di atas, lalu klik tombol cek jawaban.
+            </div>
+
+            <div class="flex flex-wrap gap-2.5 ml-auto">
+              <!-- Tombol Cek Jawaban PG -->
+              <button id="btn-submit-mc" onclick="submitMC()"
+                class="btn-game bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white font-display font-bold px-6 py-3 rounded-2xl text-sm sm:text-base">
+                🍳 Cek Jawaban
+              </button>
+
+              <!-- Tombol Periksa Kembali Essay -->
+              <button id="btn-review-essay" onclick="reviewEssay()"
+                class="hidden btn-game bg-amber-400 hover:bg-amber-500 text-amber-950 font-display font-bold px-5 py-3 rounded-2xl text-sm sm:text-base">
+                🔍 Periksa Kembali
+              </button>
+
+              <!-- Tombol Kunci Jawaban Essay -->
+              <button id="btn-lock-essay" onclick="lockEssay()"
+                class="hidden btn-game bg-sky-600 hover:bg-sky-700 text-white font-display font-bold px-5 py-3 rounded-2xl text-sm sm:text-base">
+                🔒 Kunci & Nilai Jawaban
+              </button>
+
+              <!-- Tombol Lanjut ke Soal Berikutnya -->
+              <button id="btn-next-question" onclick="nextQuestion()"
+                class="hidden btn-game bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-600 hover:to-green-700 text-white font-display font-bold px-6 py-3 rounded-2xl text-sm sm:text-base">
+                Lanjut Soal Berikutnya →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODAL SELESAI 1 LEVEL ==================== -->
+    <div id="modal-level-complete" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="bg-white rounded-3xl border-4 border-emerald-400 max-w-lg w-full p-6 sm:p-8 text-center shadow-2xl animate-pop">
+        <div class="text-5xl sm:text-6xl mb-2" id="lvl-done-emoji">🍲</div>
+        <span class="inline-block bg-emerald-100 text-emerald-800 font-extrabold text-xs px-3 py-1 rounded-full">
+          RESEP BERHASIL DISAJIKAN!
+        </span>
+        <h3 id="lvl-done-title" class="font-display font-bold text-2xl sm:text-3xl text-amber-950 mt-2">
+          Level 1 Selesai!
+        </h3>
+        <p id="lvl-done-desc" class="text-sm text-amber-800 mt-1">
+          Kaldu Konstanta berhasil dimasak dengan sempurna!
+        </p>
+
+        <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 my-5 grid grid-cols-2 gap-3">
+          <div>
+            <div class="text-xs font-bold text-amber-700">Skor Level Ini</div>
+            <div id="lvl-done-score" class="font-display font-bold text-2xl text-emerald-600">16 / 16</div>
+          </div>
+          <div>
+            <div class="text-xs font-bold text-amber-700">Total Skor Anda</div>
+            <div id="lvl-done-total" class="font-display font-bold text-2xl text-orange-600">16 / 100</div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 justify-center">
+          <button onclick="closeLevelCompleteAndMenu()"
+            class="btn-game flex-1 bg-amber-400 hover:bg-amber-500 text-amber-950 font-display font-bold py-3 px-5 rounded-2xl">
+            🗺️ Peta Dapur
+          </button>
+          <button id="btn-next-level-modal" onclick="startNextUnlockedLevel()"
+            class="btn-game flex-1 bg-gradient-to-r from-emerald-500 to-green-600 text-white font-display font-bold py-3 px-5 rounded-2xl">
+            Level Berikutnya →
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 4. HALAMAN REFLEKSI (8 PERTANYAAN) ==================== -->
+    <section id="screen-reflection" class="hidden animate-pop">
+      <div class="bg-white rounded-3xl border-4 border-amber-300 shadow-xl overflow-hidden">
+        <div class="bg-gradient-to-r from-amber-500 to-orange-500 p-6 text-white">
+          <span class="inline-block bg-white/25 text-xs font-bold px-3 py-1 rounded-full mb-2">
+            TAHAP AKHIR SEBELUM SERTIFIKAT
+          </span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl">
+            📝 Refleksi Perjalanan Belajar Koki Fungsi
+          </h2>
+          <p class="text-sm text-amber-50 mt-1">
+            Selamat telah menamatkan seluruh 6 level! Jawab 8 pertanyaan refleksi berikut untuk mengevaluasi pengalaman belajarmu.
+          </p>
+        </div>
+
+        <form id="reflection-form" onsubmit="submitReflection(event)" class="p-5 sm:p-8 space-y-6">
+          <div id="reflection-questions-container" class="space-y-5">
+            <!-- 8 Pertanyaan Refleksi dirender via JavaScript -->
+          </div>
+
+          <div class="pt-4 border-t-2 border-amber-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-xs sm:text-sm font-bold text-amber-800">
+              * Pastikan seluruh pilihan refleksi telah dipilih sebelum melihat hasil akhir.
+            </p>
+            <button type="submit"
+              class="btn-game w-full sm:w-auto bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-600 hover:to-green-700 text-white font-display font-bold text-lg px-8 py-4 rounded-2xl">
+              🏆 Simpan Refleksi & Lihat Hasil Akhir
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== 5. HALAMAN HASIL & SERTIFIKAT ==================== -->
+    <section id="screen-result" class="hidden animate-pop space-y-6">
+      <div class="bg-white rounded-3xl border-4 border-amber-400 shadow-2xl overflow-hidden">
+        <!-- Header Sertifikat -->
+        <div class="bg-gradient-to-r from-orange-500 via-amber-500 to-yellow-500 p-6 sm:p-8 text-center text-white relative">
+          <div class="inline-block bg-white text-amber-950 font-display font-extrabold text-xs sm:text-sm px-4 py-1.5 rounded-full shadow mb-3">
+            🏅 SERTIFIKAT KELULUSAN DAPUR MATEMATIKA
+          </div>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl drop-shadow">
+            COOKING MATH ADVENTURE
+          </h2>
+          <p class="text-amber-100 font-bold text-sm sm:text-base mt-1">MASTER OF FUNCTIONS</p>
+        </div>
+
+        <div class="p-5 sm:p-8 space-y-8">
+          <!-- Identitas, Skor Utama & Predikat -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-amber-50/70 border-2 border-amber-200 rounded-3xl p-5 sm:p-6">
+            <div class="lg:col-span-7 space-y-3 text-center lg:text-left">
+              <p class="text-xs font-extrabold uppercase tracking-wider text-amber-700">Diberikan Kepada:</p>
+              <h3 id="res-player-name" class="font-display font-bold text-3xl sm:text-4xl text-amber-950">
+                Chef Hebat
+              </h3>
+              <div id="res-predicate-badge" class="inline-flex items-center gap-2 bg-gradient-to-r from-amber-400 to-yellow-300 border-2 border-amber-500 px-5 py-2.5 rounded-2xl shadow-sm">
+                <span id="res-predicate-icon" class="text-2xl">👑</span>
+                <div class="text-left">
+                  <div class="text-[11px] font-extrabold uppercase text-amber-900">Predikat Akhir</div>
+                  <div id="res-predicate-title" class="font-display font-bold text-lg sm:text-xl text-amber-950">Master Chef</div>
+                </div>
+              </div>
+              <p id="res-predicate-desc" class="text-sm text-amber-800 leading-relaxed pt-1">
+                Luar biasa! Anda menguasai seluruh konsep fungsi matematika dengan presisi layaknya koki bintang lima.
+              </p>
+            </div>
+
+            <!-- Lingkaran Total Skor -->
+            <div class="lg:col-span-5 flex flex-col items-center justify-center">
+              <div class="w-40 h-40 sm:w-44 sm:h-44 rounded-full bg-white border-8 border-emerald-500 shadow-lg flex flex-col items-center justify-center">
+                <span class="text-xs font-extrabold text-amber-700 uppercase">Total Skor</span>
+                <span id="res-total-score" class="font-display font-bold text-5xl text-emerald-600 leading-none my-1">100</span>
+                <span class="text-xs font-bold text-amber-800">dari 100 Poin</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Statistik Rinci Jawaban -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+            <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 text-center">
+              <div class="text-2xl mb-1">✅</div>
+              <div class="text-xs font-bold text-emerald-800">PG Benar</div>
+              <div class="font-display font-bold text-2xl text-emerald-700"><span id="res-mc-correct">0</span> / 20</div>
+              <div class="text-[11px] font-semibold text-emerald-600">(<span id="res-mc-points">0</span> Poin)</div>
+            </div>
+
+            <div class="bg-red-50 border-2 border-red-200 rounded-2xl p-4 text-center">
+              <div class="text-2xl mb-1">❌</div>
+              <div class="text-xs font-bold text-red-800">PG Salah</div>
+              <div class="font-display font-bold text-2xl text-red-600"><span id="res-mc-wrong">0</span> / 20</div>
+              <div class="text-[11px] font-semibold text-red-500">Pilihan Ganda</div>
+            </div>
+
+            <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4 text-center">
+              <div class="text-2xl mb-1">✍️</div>
+              <div class="text-xs font-bold text-sky-800">Nilai Essay</div>
+              <div class="font-display font-bold text-2xl text-sky-700"><span id="res-essay-points">0</span> / 40</div>
+              <div class="text-[11px] font-semibold text-sky-600">10 Soal Uraian</div>
+            </div>
+
+            <div class="bg-orange-50 border-2 border-orange-200 rounded-2xl p-4 text-center">
+              <div class="text-2xl mb-1">🍳</div>
+              <div class="text-xs font-bold text-orange-800">Level Selesai</div>
+              <div class="font-display font-bold text-2xl text-orange-600"><span id="res-levels-completed">6</span> / 6</div>
+              <div class="text-[11px] font-semibold text-orange-600">Stasiun Dapur</div>
+            </div>
+          </div>
+
+          <!-- Daftar Level yang Berhasil Diselesaikan -->
+          <div>
+            <h4 class="font-display font-bold text-xl text-amber-950 mb-3 flex items-center gap-2">
+              <span>🍽️</span> Rincian Pencapaian 6 Level Dapur
+            </h4>
+            <div id="res-levels-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              <!-- Dirender via JS -->
+            </div>
+          </div>
+
+          <!-- Ringkasan Hasil Refleksi Siswa -->
+          <div class="bg-amber-50/70 border-2 border-amber-200 rounded-3xl p-5 sm:p-6">
+            <h4 class="font-display font-bold text-xl text-amber-950 mb-3 flex items-center gap-2">
+              <span>💭</span> Ringkasan Refleksi Siswa
+            </h4>
+            <div id="res-reflection-summary" class="space-y-3">
+              <!-- Dirender via JS -->
+            </div>
+          </div>
+
+          <!-- Tombol Aksi Akhir -->
+          <div class="flex flex-wrap items-center justify-center gap-4 pt-2 no-print">
+            <button onclick="window.print()"
+              class="btn-game bg-sky-600 hover:bg-sky-700 text-white font-display font-bold px-6 py-3.5 rounded-2xl flex items-center gap-2">
+              <span>🖨️ Cetak / Simpan PDF</span>
+            </button>
+
+            <button onclick="openResetConfirm()"
+              class="btn-game bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white font-display font-bold px-7 py-3.5 rounded-2xl flex items-center gap-2">
+              <span>🔄 Main Kembali</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL KONFIRMASI KUSTOM (PENGGANTI confirm()) -->
+  <div id="modal-confirm" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border-4 border-amber-400 max-w-md w-full p-6 text-center shadow-2xl animate-pop">
+      <div class="text-4xl mb-2" id="confirm-icon">⚠️</div>
+      <h3 id="confirm-title" class="font-display font-bold text-xl text-amber-950">Konfirmasi</h3>
+      <p id="confirm-message" class="text-sm text-amber-800 mt-2">Apakah Anda yakin?</p>
+      <div class="mt-6 flex gap-3 justify-center">
+        <button onclick="closeConfirmModal()"
+          class="btn-game flex-1 bg-slate-200 hover:bg-slate-300 text-slate-800 font-display font-bold py-2.5 px-4 rounded-xl">
+          Batal
+        </button>
+        <button id="confirm-yes-btn"
+          class="btn-game flex-1 bg-red-500 hover:bg-red-600 text-white font-display font-bold py-2.5 px-4 rounded-xl">
+          Ya, Lanjutkan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="text-center py-4 text-xs font-bold text-amber-800/80 no-print">
+    COOKING MATH ADVENTURE: MASTER OF FUNCTIONS • Belajar Matematika Seru di Dapur Interaktif
+  </footer>
+
+  <!-- ==================== JAVASCRIPT LOGIKA GAME ==================== -->
+  <script>
+    /* =========================================================================
+       1. BANK DATA: 6 LEVEL, 20 SOAL PILIHAN GANDA (A-E), 10 SOAL ESSAY, 8 REFLEKSI
+       Distribusi Skor: 20 PG x 3 poin = 60 poin | 10 Essay x maks 4 poin = 40 poin -> Total = 100
+       ========================================================================= */
+    const LEVELS_DATA = [
+      {
+        id: 1,
+        title: "Fungsi Konstanta",
+        dishName: "Kaldu Dasar Api Stabil",
+        emoji: "🍲",
+        color: "from-amber-400 to-orange-500",
+        badgeBg: "bg-amber-100 text-amber-900",
+        formulaHint: "f(x) = c (dengan c adalah bilangan real tetap). Berapapun nilai input x, nilai output f(x) selalu tetap sama dengan c. Grafiknya berupa garis lurus mendatar (horizontal) sejajar sumbu-X.",
+        description: "Jaga suhu rebusan kaldu tetap konstan! Pahami konsep fungsi dengan nilai keluaran tetap.",
+        svgIllustration: `
+          <svg viewBox="0 0 180 120" class="w-40 h-28">
+            <ellipse cx="90" cy="95" rx="58" ry="12" fill="#CBD5E1"/>
+            <path d="M38 52 L142 52 L134 92 C132 100, 48 100, 46 92 Z" fill="#EF4444" stroke="#991B1B" stroke-width="3"/>
+            <ellipse cx="90" cy="52" rx="52" ry="11" fill="#FBBF24" stroke="#D97706" stroke-width="2.5"/>
+            <circle cx="72" cy="51" r="4" fill="#16A34A"/>
+            <circle cx="104" cy="53" r="4" fill="#F97316"/>
+            <rect x="26" y="60" width="12" height="7" rx="3" fill="#7F1D1D"/>
+            <rect x="142" y="60" width="12" height="7" rx="3" fill="#7F1D1D"/>
+            <path d="M70 36 Q65 24 72 14" stroke="#94A3B8" stroke-width="3" fill="none" stroke-linecap="round" class="animate-steam-1"/>
+            <path d="M92 34 Q87 20 94 10" stroke="#94A3B8" stroke-width="3" fill="none" stroke-linecap="round" class="animate-steam-2"/>
+            <path d="M112 36 Q107 24 114 14" stroke="#94A3B8" stroke-width="3" fill="none" stroke-linecap="round" class="animate-steam-3"/>
+          </svg>`,
+        questions: [
+          {
+            globalNum: 1,
+            type: "mc",
+            text: "Sebuah panci kaldu dimasak dengan suhu tetap 85°C setiap menitnya, dinyatakan sebagai fungsi T(t) = 85 untuk t ≥ 0. Berapakah nilai T(12) + T(25)?",
+            options: ["37", "85", "122", "170", "2125"],
+            correctIndex: 3,
+            explanation: "Karena T(t) = 85 adalah fungsi konstanta, maka untuk nilai t berapa pun hasilnya tetap 85. Jadi T(12) = 85 dan T(25) = 85. Sehingga T(12) + T(25) = 85 + 85 = 170."
+          },
+          {
+            globalNum: 2,
+            type: "mc",
+            text: "Manakah di antara fungsi-fungsi berikut yang merupakan fungsi konstanta?",
+            options: [
+              "f(x) = 3x - 7",
+              "f(x) = -9",
+              "f(x) = x² + 4",
+              "f(x) = 5/x",
+              "f(x) = 2ˣ"
+            ],
+            correctIndex: 1,
+            explanation: "Fungsi konstanta memiliki bentuk umum f(x) = c dengan c ∈ ℝ (tidak memuat variabel x pada ruas kanan). Jadi f(x) = -9 adalah fungsi konstanta."
+          },
+          {
+            globalNum: 3,
+            type: "mc",
+            text: "Diketahui fungsi konstanta g(x) = 2k - 5. Jika g(4) = 11, maka nilai k dan nilai g(100) berturut-turut adalah ....",
+            options: [
+              "k = 3 dan g(100) = 11",
+              "k = 8 dan g(100) = 11",
+              "k = 8 dan g(100) = 100",
+              "k = 6 dan g(100) = 7",
+              "k = 16 dan g(100) = 27"
+            ],
+            correctIndex: 1,
+            explanation: "Karena g(x) adalah fungsi konstanta, maka g(x) = 11 untuk semua x, termasuk g(100) = 11. Selanjutnya, 2k - 5 = 11 ⟹ 2k = 16 ⟹ k = 8."
+          },
+          {
+            globalNum: 4,
+            type: "mc",
+            text: "Grafik dari fungsi konstanta f(x) = -4 pada bidang koordinat Kartesius berbentuk ....",
+            options: [
+              "Garis lurus vertikal yang memotong sumbu-X di (-4, 0)",
+              "Garis lurus miring ke kanan atas melalui titik (0, -4)",
+              "Garis lurus mendatar (horizontal) yang memotong sumbu-Y di (0, -4)",
+              "Parabola yang membuka ke bawah dengan puncak (0, -4)",
+              "Garis lurus yang melalui titik pusat (0, 0)"
+            ],
+            correctIndex: 2,
+            explanation: "Untuk setiap nilai x, nilai y = f(x) selalu -4. Kumpulan titik (x, -4) membentuk garis lurus mendatar (horizontal) sejajar sumbu-X dan memotong sumbu-Y di (0, -4)."
+          },
+          {
+            globalNum: 5,
+            type: "essay",
+            text: "Chef Raka mengatur takaran garam pada setiap porsi sup sebesar tetap 6 gram, dimodelkan dengan G(p) = 6 (p = jumlah porsi). Tentukan: (a) Daerah asal (domain) dan daerah hasil (range) jika tersedia 1 sampai 20 porsi, serta (b) Nilai dari 3·G(5) - G(18)!",
+            officialAnswer: "(a) Domain D = {1, 2, 3, ..., 20} (bilangan bulat 1 hingga 20 porsi) dan Range R = {6}.\n(b) Karena G(p) = 6 adalah fungsi konstanta, maka G(5) = 6 dan G(18) = 6.\nSehingga: 3·G(5) - G(18) = 3(6) - 6 = 18 - 6 = 12.",
+            keywords: ["6", "12", "range", "domain", "20"],
+            rubric: [
+              { score: 4, label: "4 Poin (Sempurna): Menyebutkan domain & range {6} dengan tepat serta menghitung hasil akhir 12 dengan langkah benar." },
+              { score: 3, label: "3 Poin (Baik): Hasil perhitungan 12 benar, namun penulisan domain/range kurang lengkap." },
+              { score: 2, label: "2 Poin (Cukup): Hanya menjawab salah satu bagian (a) atau (b) dengan benar." },
+              { score: 1, label: "1 Poin (Kurang): Mencoba menuliskan rumus tetapi hasil akhir masih keliru." },
+              { score: 0, label: "0 Poin: Tidak menjawab atau jawaban tidak relevan." }
+            ]
+          }
+        ]
+      },
+      {
+        id: 2,
+        title: "Fungsi Linear",
+        dishName: "Sandwich Berlapis Presisi",
+        emoji: "🥪",
+        color: "from-emerald-400 to-teal-600",
+        badgeBg: "bg-emerald-100 text-emerald-900",
+        formulaHint: "f(x) = mx + c, dengan m adalah gradien (kemiringan garis/laju perubahan) dan c adalah titik potong sumbu-Y di (0, c). Gradien melalui dua titik: m = (y₂ - y₁) / (x₂ - x₁).",
+        description: "Susun lapisan roti dan isian dengan perbandingan laju tetap menggunakan persamaan garis lurus!",
+        svgIllustration: `
+          <svg viewBox="0 0 180 120" class="w-40 h-28">
+            <ellipse cx="90" cy="102" rx="64" ry="10" fill="#CBD5E1"/>
+            <path d="M32 82 L148 82 L142 94 L38 94 Z" fill="#D97706" stroke="#92400E" stroke-width="2.5"/>
+            <path d="M35 74 Q50 68 65 74 T95 74 T125 74 T145 74 L145 81 L35 81 Z" fill="#22C55E"/>
+            <rect x="38" y="64" width="104" height="9" rx="3" fill="#EF4444"/>
+            <polygon points="42,64 138,64 130,55 50,55" fill="#FACC15"/>
+            <path d="M32 42 C32 28, 148 28, 148 42 L145 54 L35 54 Z" fill="#F59E0B" stroke="#92400E" stroke-width="2.5"/>
+            <circle cx="70" cy="40" r="2" fill="#FEF3C7"/>
+            <circle cx="92" cy="37" r="2" fill="#FEF3C7"/>
+            <circle cx="114" cy="41" r="2" fill="#FEF3C7"/>
+          </svg>`,
+        questions: [
+          {
+            globalNum: 6,
+            type: "mc",
+            text: "Biaya pembuatan sandwich dinyatakan dengan fungsi linear B(x) = 8.500x + 15.000 (dalam rupiah), dengan x adalah banyak porsi sandwich. Jika Chef memproduksi 14 porsi sandwich, total biayanya adalah ....",
+            options: ["Rp119.000", "Rp124.000", "Rp134.000", "Rp149.000", "Rp218.500"],
+            correctIndex: 2,
+            explanation: "Substitusikan x = 14 ke dalam B(x) = 8.500x + 15.000:\nB(14) = 8.500(14) + 15.000 = 119.000 + 15.000 = Rp134.000."
+          },
+          {
+            globalNum: 7,
+            type: "mc",
+            text: "Diketahui fungsi linear f(x) = ax + b. Jika f(2) = 7 dan f(5) = 19, maka nilai dari f(-1) adalah ....",
+            options: ["-5", "-1", "1", "3", "4"],
+            correctIndex: 0,
+            explanation: "Gradien a = (19 - 7) / (5 - 2) = 12 / 3 = 4.\nSubstitusi ke f(2) = 7 ⟹ 4(2) + b = 7 ⟹ b = -1.\nJadi f(x) = 4x - 1, sehingga f(-1) = 4(-1) - 1 = -5."
+          },
+          {
+            globalNum: 8,
+            type: "mc",
+            text: "Gradien (kemiringan) dari fungsi linear 3x + 2y - 12 = 0 adalah ....",
+            options: ["-3", "-3/2", "-2/3", "2/3", "3/2"],
+            correctIndex: 1,
+            explanation: "Ubah ke bentuk eksplisit y = mx + c:\n2y = -3x + 12 ⟹ y = (-3/2)x + 6.\nMaka koefisien x adalah gradien m = -3/2."
+          },
+          {
+            globalNum: 9,
+            type: "mc",
+            text: "Titik potong grafik fungsi linear f(x) = 4x - 20 terhadap sumbu-X dan sumbu-Y secara berturut-turut adalah ....",
+            options: [
+              "(5, 0) dan (0, -20)",
+              "(-5, 0) dan (0, 20)",
+              "(0, 5) dan (-20, 0)",
+              "(4, 0) dan (0, -20)",
+              "(5, 0) dan (0, 20)"
+            ],
+            correctIndex: 0,
+            explanation: "Potong sumbu-X saat f(x) = 0 ⟹ 4x - 20 = 0 ⟹ x = 5, titiknya (5, 0).\nPotong sumbu-Y saat x = 0 ⟹ f(0) = -20, titiknya (0, -20)."
+          },
+          {
+            globalNum: 10,
+            type: "essay",
+            text: "Suhu awal daging di dalam kulkas adalah -4°C. Setelah dikeluarkan dan dipanggang, suhunya naik secara linear sebesar 6°C setiap menit. Tuliskan rumus fungsi linear suhu S(t) setelah t menit, lalu tentukan waktu t yang dibutuhkan agar suhu daging mencapai 68°C!",
+            officialAnswer: "Rumus fungsi linear: S(t) = 6t - 4.\nUntuk mencapai suhu 68°C:\n6t - 4 = 68\n6t = 68 + 4\n6t = 72\nt = 72 / 6 = 12 menit.",
+            keywords: ["6t - 4", "6t-4", "12", "72"],
+            rubric: [
+              { score: 4, label: "4 Poin (Sempurna): Rumus S(t) = 6t - 4 benar dan waktu t = 12 menit ditemukan dengan langkah lengkap." },
+              { score: 3, label: "3 Poin (Baik): Waktu 12 menit benar namun penulisan rumus fungsi kurang tepat." },
+              { score: 2, label: "2 Poin (Cukup): Rumus S(t) = 6t - 4 benar tetapi salah menghitung waktu t." },
+              { score: 1, label: "1 Poin (Kurang): Hanya menuliskan data yang diketahui tanpa penyelesaian tepat." },
+              { score: 0, label: "0 Poin: Tidak menjawab atau tidak relevan." }
+            ]
+          },
+          {
+            globalNum: 11,
+            type: "essay",
+            text: "Tentukan persamaan fungsi linear f(x) = mx + c yang grafiknya melewati titik A(3, 10) dan sejajar dengan garis y = 2x - 5!",
+            officialAnswer: "Karena sejajar dengan garis y = 2x - 5, maka gradiennya sama, yaitu m = 2.\nSubstitusi titik A(3, 10) ke y = 2x + c:\n10 = 2(3) + c\n10 = 6 + c ⟹ c = 4.\nJadi persamaan fungsi linearnya adalah f(x) = 2x + 4.",
+            keywords: ["2x + 4", "2x+4", "m = 2", "c = 4"],
+            rubric: [
+              { score: 4, label: "4 Poin (Sempurna): Menentukan gradien m = 2, nilai c = 4, dan rumus akhir f(x) = 2x + 4 dengan benar." },
+              { score: 3, label: "3 Poin (Baik): Langkah benar tetapi terjadi sedikit kekeliruan tanda pada konstanta c." },
+              { score: 2, label: "2 Poin (Cukup): Menemukan gradien m = 2 namun belum menemukan nilai c." },
+              { score: 1, label: "1 Poin (Kurang): Mencoba substitusi titik dengan rumus yang kurang tepat." },
+              { score: 0, label: "0 Poin: Tidak menjawab atau tidak relevan." }
+            ]
+          }
+        ]
+      },
+      {
+        id: 3,
+        title: "Fungsi Kuadrat",
+        dishName: "Pancake Parabolik Emas",
+        emoji: "🥞",
+        color: "from-yellow-400 to-amber-600",
+        badgeBg: "bg-yellow-100 text-amber-900",
+        formulaHint: "f(x) = ax² + bx + c (a ≠ 0). Sumbu simetri: xₚ = -b / (2a). Nilai optimum (puncak): yₚ = f(xₚ) = -D / (4a) dengan D = b² - 4ac. Jika a < 0 kurva terbuka ke bawah (nilai maksimum).",
+        description: "Balik adonan pancake setinggi puncak parabola maksimum agar matang merata!",
+        svgIllustration: `
+          <svg viewBox="0 0 180 120" class="w-40 h-28">
+            <ellipse cx="90" cy="102" rx="68" ry="11" fill="#E2E8F0" stroke="#94A3B8" stroke-width="2"/>
+            <ellipse cx="90" cy="90" rx="54" ry="12" fill="#D97706"/>
+            <ellipse cx="90" cy="87" rx="54" ry="12" fill="#FBBF24"/>
+            <ellipse cx="90" cy="77" rx="50" ry="11" fill="#D97706"/>
+            <ellipse cx="90" cy="74" rx="50" ry="11" fill="#FCD34D"/>
+            <ellipse cx="90" cy="64" rx="46" ry="10" fill="#D97706"/>
+            <ellipse cx="90" cy="61" rx="46" ry="10" fill="#FDE047"/>
+            <path d="M58 61 Q75 74 82 65 Q92 78 102 64 Q115 72 122 61 Z" fill="#92400E"/>
+            <rect x="81" y="51" width="18" height="9" rx="2" fill="#FEF08A" stroke="#EAB308" stroke-width="1.5"/>
+          </svg>`,
+        questions: [
+          {
+            globalNum: 12,
+            type: "mc",
+            text: "Saat Chef membalik pancake ke udara, ketinggian pancake (dalam cm) pada detik ke-t memenuhi h(t) = -5t² + 20t + 30. Tinggi maksimum yang dicapai pancake tersebut adalah ....",
+            options: ["30 cm", "40 cm", "45 cm", "50 cm", "70 cm"],
+            correctIndex: 3,
+            explanation: "Waktu mencapai puncak: tₚ = -b / (2a) = -20 / (2·(-5)) = -20 / -10 = 2 detik.\nTinggi maksimum: h(2) = -5(2)² + 20(2) + 30 = -20 + 40 + 30 = 50 cm."
+          },
+          {
+            globalNum: 13,
+            type: "mc",
+            text: "Koordinat titik balik (titik puncak) dari grafik fungsi kuadrat f(x) = x² - 6x + 5 adalah ....",
+            options: [
+              "(3, -4)",
+              "(-3, 32)",
+              "(3, 4)",
+              "(6, 5)",
+              "(-3, -4)"
+            ],
+            correctIndex: 0,
+            explanation: "Absis puncak xₚ = -(-6) / (2·1) = 3.\nOrdinat puncak yₚ = f(3) = 3² - 6(3) + 5 = 9 - 18 + 5 = -4.\nJadi koordinat titik puncaknya adalah (3, -4)."
+          },
+          {
+            globalNum: 14,
+            type: "mc",
+            text: "Pembuat nol (akar-akar) dari fungsi kuadrat f(x) = x² - 2x - 15 adalah ....",
+            options: [
+              "x = -5 dan x = 3",
+              "x = 5 dan x = -3",
+              "x = 5 dan x = 3",
+              "x = -5 dan x = -3",
+              "x = 15 dan x = -1"
+            ],
+            correctIndex: 1,
+            explanation: "Cari nilai x saat f(x) = 0:\nx² - 2x - 15 = 0 ⟹ (x - 5)(x + 3) = 0.\nDiperoleh x = 5 atau x = -3."
+          },
+          {
+            globalNum: 15,
+            type: "essay",
+            text: "Keuntungan harian penjualan kue panekuk (dalam puluhan ribu rupiah) dimodelkan oleh K(x) = -2x² + 24x - 40, dengan x adalah jumlah loyang yang diproduksi. Tentukan: (a) Banyak loyang x agar keuntungan maksimum, dan (b) Besar keuntungan maksimum tersebut!",
+            officialAnswer: "(a) Banyak loyang agar maksimum: xₚ = -b / (2a) = -24 / (2·(-2)) = -24 / -4 = 6 loyang.\n(b) Keuntungan maksimum: K(6) = -2(6)² + 24(6) - 40 = -72 + 144 - 40 = 32 (dalam puluhan ribu rupiah) = Rp320.000.",
+            keywords: ["6", "32", "320.000", "320000"],
+            rubric: [
+              { score: 4, label: "4 Poin (Sempurna): Menemukan x = 6 loyang dan keuntungan maksimum 32 (Rp320.000) dengan tepat." },
+              { score: 3, label: "3 Poin (Baik): Nilai x = 6 benar, namun perhitungan K(6) terdapat sedikit kekeliruan." },
+              { score: 2, label: "2 Poin (Cukup): Hanya menemukan x = 6 loyang tanpa menghitung keuntungan maksimum." },
+              { score: 1, label: "1 Poin (Kurang): Menuliskan rumus sumbu simetri namun salah substitusi." },
+              { score: 0, label: "0 Poin: Tidak menjawab atau tidak relevan." }
+            ]
+          },
+          {
+            globalNum: 16,
+            type: "essay",
+            text: "Tentukan persamaan fungsi kuadrat yang memotong sumbu-X di titik (1, 0) dan (4, 0) serta melalui titik (0, 8)!",
+            officialAnswer: "Gunakan bentuk f(x) = a(x - x₁)(x - x₂):\nf(x) = a(x - 1)(x - 4).\nSubstitusi titik (0, 8):\n8 = a(0 - 1)(0 - 4) ⟹ 8 = 4a ⟹ a = 2.\nMaka f(x) = 2(x - 1)(x - 4) = 2(x² - 5x + 4) = 2x² - 10x + 8.",
+            keywords: ["2x² - 10x + 8", "2x^2 - 10x + 8", "a = 2", "2(x-1)(x-4)"],
+            rubric: [
+              { score: 4, label: "4 Poin (Sempurna): Menemukan a = 2 dan menjabarkan f(x) = 2x² - 10x + 8 dengan lengkap." },
+              { score: 3, label: "3 Poin (Baik): Benar hingga bentuk faktor f(x) = 2(x - 1)(x - 4) namun belum dijabarkan." },
+              { score: 2, label: "2 Poin (Cukup): Menemukan nilai a = 2 tetapi salah menjabarkan perkalian suku." },
+              { score: 1, label: "1 Poin (Kurang): Hanya menuliskan bentuk umum f(x) = a(x - x₁)(x - x₂)." },
+              { score: 0, label: "0 Poin: Tidak menjawab atau tidak relevan." }
+            ]
+          }
+        ]
+      },
+      {
+        id: 4,
+        title: "Fungsi Eksponen",
+        dishName: "Adonan Roti Ragi Mengembang",
+        emoji: "🍞",
+        color: "from-orange-500 to-rose-600",
+        badgeBg: "bg-orange-100 text-orange-900",
+        formulaHint: "f(x) = k · aˣ (dengan a > 0, a ≠ 1). Jika a > 1 terjadi pertumbuhan eksponensial (misal ragi membelah/mengembang), jika 0 < a < 1 terjadi peluruhan. Sifat penting: a⁰ = 1.",
+        description: "Amati pertumbuhan ragi roti yang berlipat ganda setiap interval waktu secara eksponensial!",
+        svgIllustration: `
+          <svg viewBox="0 0 180 120" class="w-40 h-28">
+            <ellipse cx="90" cy="102" rx="62" ry="10" fill="#CBD5E1"/>
+            <path d="M42 56 C28 56, 28 32, 54 28 C68 16, 112 16, 126 28 C152 32, 152 56, 138 56 L134 94 L46 94 Z" fill="#D97706" stroke="#78350F" stroke-width="2.5"/>
+            <path d="M46 56 L134 56 L130 92 L50 92 Z" fill="#FDE68A"/>
+            <path d="M68 27 Q76 35 84 26" stroke="#92400E" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M96 26 Q104 35 112 27" stroke="#92400E" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          </svg>`,
+        questions: [
+          {
+            globalNum: 17,
+            type: "mc",
+            text: "Volume adonan roti mula-mula adalah 250 cm³. Karena kerja ragi, volumenya mengembang menjadi 2 kali lipat setiap 30 menit, mengikuti rumus V(n) = 250 · 2ⁿ (n = banyak periode 30 menit). Berapa volume adonan setelah 2 jam?",
+            options: ["1.000 cm³", "2.000 cm³", "4.000 cm³", "8.000 cm³", "16.000 cm³"],
+            correctIndex: 2,
+            explanation: "2 jam = 120 menit = 4 periode 30 menit (n = 4).\nSubstitusi n = 4: V(4) = 250 · 2⁴ = 250 · 16 = 4.000 cm³."
+          },
+          {
+            globalNum: 18,
+            type: "mc",
+            text: "Diketahui fungsi eksponen f(x) = 3ˣ⁺¹ - 5. Nilai dari f(2) + f(-1) adalah ....",
+            options: ["18", "20", "22", "24", "28"],
+            correctIndex: 0,
+            explanation: "Hitung satu per satu:\nf(2) = 3²⁺¹ - 5 = 3³ - 5 = 27 - 5 = 22.\nf(-1) = 3⁻¹⁺¹ - 5 = 3⁰ - 5 = 1 - 5 = -4.\nJadi f(2) + f(-1) = 22 + (-4) = 18."
+          },
+          {
+            globalNum: 19,
+            type: "mc",
+            text: "Grafik fungsi eksponen f(x) = 4 · (1/2)ˣ selalu memotong sumbu-Y di titik ....",
+            options: [
+              "(0, 1)",
+              "(0, 2)",
+              "(0, 4)",
+              "(1, 2)",
+              "(4, 0)"
+            ],
+            correctIndex: 2,
+            explanation: "Titik potong sumbu-Y terjadi saat x = 0:\nf(0) = 4 · (1/2)⁰ = 4 · 1 = 4.\nJadi grafik memotong sumbu-Y di (0, 4)."
+          },
+          {
+            globalNum: 20,
+            type: "essay",
+            text: "Banyak bakteri ragi dalam adonan croissant memenuhi fungsi N(t) = 500 · 3ᵗ (t dalam jam). Tentukan: (a) Jumlah ragi mula-mula saat t = 0, dan (b) Pada jam ke berapa jumlah ragi mencapai 40.500 sel?",
+            officialAnswer: "(a) Saat t = 0: N(0) = 500 · 3⁰ = 500 · 1 = 500 sel.\n(b) Cari t saat N(t) = 40.500:\n500 · 3ᵗ = 40.500\n3ᵗ = 40.500 / 500 = 81\n3ᵗ = 3⁴ ⟹ t = 4 jam.",
+            keywords: ["500", "81", "4"],
+            rubric: [
+              { score: 4, label: "4 Poin (Sempurna): Menemukan jumlah awal 500 sel dan waktu t = 4 jam dengan persamaan eksponen tepat." },
+              { score: 3, label: "3 Poin (Baik): Jawaban akhir 500 dan 4 benar, namun penjabaran 3ᵗ = 81 kurang rinci." },
+              { score: 2, label: "2 Poin (Cukup): Hanya menjawab bagian (a) 500 sel dengan benar." },
+              { score: 1, label: "1 Poin (Kurang): Mencoba membagi 40.500 dengan 500 tetapi keliru menentukan pangkat." },
+              { score: 0, label: "0 Poin: Tidak menjawab atau tidak relevan." }
+            ]
+          },
+          {
+            globalNum: 21,
+            type: "essay",
+            text: "Suhu secangkir teh panas setelah didiamkan selama t menit meluruh menurut fungsi T(t) = 64 · (1/2)^(t/10) + 25 (dalam °C). Hitunglah suhu teh tersebut setelah didiamkan selama 30 menit!",
+            officialAnswer: "Substitusi t = 30 ke dalam rumus:\nT(30) = 64 · (1/2)^(30/10) + 25\nT(30) = 64 · (1/2)³ + 25\nT(30) = 64 · (1/8) + 25\nT(30) = 8 + 25 = 33°C.",
+            keywords: ["33", "1/8", "8"],
+            rubric: [
+              { score: 4, label: "4 Poin (Sempurna): Menghitung (1/2)³ = 1/8, mengalikan dengan 64 menjadi 8, dan hasil akhir 33°C benar." },
+              { score: 3, label: "3 Poin (Baik): Langkah benar tetapi lupa menambahkan konstanta +25 di akhir." },
+              { score: 2, label: "2 Poin (Cukup): Benar menyederhanakan pangkat t/10 = 3 namun salah menghitung pecahan." },
+              { score: 1, label: "1 Poin (Kurang): Hanya mensubstitusi t = 30 tanpa menghitung nilai akhir." },
+              { score: 0, label: "0 Poin: Tidak menjawab atau tidak relevan." }
+            ]
+          }
+        ]
+      },
+      {
+        id: 5,
+        title: "Fungsi Rasional",
+        dishName: "Porsi Sup Bagi Rata",
+        emoji: "🍜",
+        color: "from-sky-500 to-indigo-600",
+        badgeBg: "bg-sky-100 text-sky-900",
+        formulaHint: "f(x) = P(x) / Q(x) dengan Q(x) ≠ 0. Domain alami: penyebut tidak boleh nol (Q(x) ≠ 0). Untuk f(x) = (ax + b)/(cx + d): Asimtot Tegak di x = -d/c dan Asimtot Datar di y = a/c.",
+        description: "Bagikan panci sup besar secara adil dan hindari pembagian dengan nol (asimtot)!",
+        svgIllustration: `
+          <svg viewBox="0 0 180 120" class="w-40 h-28">
+            <ellipse cx="90" cy="100" rx="45" ry="9" fill="#CBD5E1"/>
+            <path d="M34 50 C34 88, 146 88, 146 50 Z" fill="#3B82F6" stroke="#1D4ED8" stroke-width="2.5"/>
+            <ellipse cx="90" cy="50" rx="56" ry="12" fill="#FDE68A" stroke="#1D4ED8" stroke-width="2.5"/>
+            <path d="M55 50 Q72 44 90 50 T125 50" stroke="#F59E0B" stroke-width="3" fill="none"/>
+            <circle cx="75" cy="48" r="5" fill="#EF4444"/>
+            <ellipse cx="106" cy="50" rx="7" ry="4" fill="#FFFFFF" stroke="#EAB308" stroke-width="1.5"/>
+            <line x1="115" y1="22" x2="148" y2="46" stroke="#92400E" stroke-width="3" stroke-linecap="round"/>
+            <line x1="122" y1="18" x2="152" y2="42" stroke="#92400E" stroke-width="3" stroke-linecap="round"/>
+          </svg>`,
+        questions: [
+          {
+            globalNum: 22,
+            type: "mc",
+            text: "Satu panci besar berisi 24 liter sup akan dibagikan merata ke dalam mangkuk sebanyak (x - 3) buah, dimodelkan dengan f(x) = 24 / (x - 3). Daerah asal (domain) alami fungsi rasional tersebut agar terdefinisi adalah ....",
+            options: [
+              "{x | x ≠ 0, x ∈ ℝ}",
+              "{x | x ≠ 3, x ∈ ℝ}",
+              "{x | x ≠ -3, x ∈ ℝ}",
+              "{x | x ≠ 24, x ∈ ℝ}",
+              "{x | x > 3, x ∈ ℝ}"
+            ],
+            correctIndex: 1,
+            explanation: "Fungsi rasional terdefinisi jika penyebut tidak sama dengan nol:\nx - 3 ≠ 0 ⟹ x ≠ 3.\nJadi domain alaminya adalah {x | x ≠ 3, x ∈ ℝ}."
+          },
+          {
+            globalNum: 23,
+            type: "mc",
+            text: "Persamaan asimtot tegak dan asimtot datar dari fungsi rasional f(x) = (6x - 4) / (2x + 8) secara berturut-turut adalah ....",
+            options: [
+              "x = -4 dan y = 3",
+              "x = 4 dan y = 3",
+              "x = -4 dan y = -1/2",
+              "x = 3 dan y = -4",
+              "x = -8 dan y = 6"
+            ],
+            correctIndex: 0,
+            explanation: "Asimtot tegak diperoleh dari penyebut = 0:\n2x + 8 = 0 ⟹ x = -4.\nAsimtot datar diperoleh dari perbandingan koefisien x pembilang dan penyebut:\ny = 6 / 2 = 3."
+          },
+          {
+            globalNum: 24,
+            type: "mc",
+            text: "Diketahui fungsi rasional g(x) = (3x + 5) / (x - 1). Nilai dari g(4) - g(2) adalah ....",
+            options: ["11/3", "-17/3", "-16/3", "16/3", "6"],
+            correctIndex: 2,
+            explanation: "Hitung masing-masing:\ng(4) = (3(4) + 5) / (4 - 1) = 17 / 3.\ng(2) = (3(2) + 5) / (2 - 1) = 11 / 1 = 11 = 33 / 3.\nMaka g(4) - g(2) = 17/3 - 33/3 = -16/3."
+          },
+          {
+            globalNum: 25,
+            type: "essay",
+            text: "Biaya rata-rata per porsi katering dinyatakan oleh fungsi rasional R(x) = (12.000x + 300.000) / x (dalam rupiah), untuk x > 0 porsi. Tentukan: (a) Biaya rata-rata per porsi jika dipesan 50 porsi, dan (b) Persamaan asimtot datar fungsi R(x) beserta makna ekonominya!",
+            officialAnswer: "(a) Untuk x = 50:\nR(50) = (12.000(50) + 300.000) / 50 = (600.000 + 300.000) / 50 = 900.000 / 50 = Rp18.000 per porsi.\n(b) Asimtot datar: y = 12.000 / 1 = 12.000. Artinya, semakin banyak porsi yang dipesan, biaya rata-rata per porsi akan mendekati Rp12.000 (namun tidak pernah kurang dari Rp12.000).",
+            keywords: ["18.000", "18000", "12.000", "12000"],
+            rubric: [
+              { score: 4, label: "4 Poin (Sempurna): Menghitung Rp18.000, menentukan asimtot datar y = 12.000, dan menjelaskan maknanya dengan tepat." },
+              { score: 3, label: "3 Poin (Baik): Nilai Rp18.000 dan y = 12.000 benar namun makna asimtot kurang dijelaskan." },
+              { score: 2, label: "2 Poin (Cukup): Hanya menjawab biaya rata-rata Rp18.000 dengan benar." },
+              { score: 1, label: "1 Poin (Kurang): Mencoba substitusi x = 50 tetapi salah menghitung pembagian." },
+              { score: 0, label: "0 Poin: Tidak menjawab atau tidak relevan." }
+            ]
+          },
+          {
+            globalNum: 26,
+            type: "essay",
+            text: "Tentukan domain alami, asimtot tegak, asimtot datar, dan titik potong sumbu-X dari fungsi rasional h(x) = (2x - 10) / (x + 2)!",
+            officialAnswer: "1. Domain alami: x + 2 ≠ 0 ⟹ {x | x ≠ -2, x ∈ ℝ}.\n2. Asimtot tegak: x = -2.\n3. Asimtot datar: y = 2 / 1 = 2.\n4. Titik potong sumbu-X (saat h(x) = 0): 2x - 10 = 0 ⟹ x = 5, titiknya (5, 0).",
+            keywords: ["-2", "2", "5"],
+            rubric: [
+              { score: 4, label: "4 Poin (Sempurna): Keempat unsur (domain x ≠ -2, asimtot tegak x = -2, asimtot datar y = 2, titik (5,0)) benar semua." },
+              { score: 3, label: "3 Poin (Baik): Tiga dari empat unsur dijawab dengan tepat." },
+              { score: 2, label: "2 Poin (Cukup): Dua dari empat unsur dijawab dengan tepat." },
+              { score: 1, label: "1 Poin (Kurang): Hanya satu unsur yang tepat." },
+              { score: 0, label: "0 Poin: Tidak menjawab atau tidak relevan." }
+            ]
+          }
+        ]
+      },
+      {
+        id: 6,
+        title: "Fungsi Irasional",
+        dishName: "Kue Akar Manis Spesial",
+        emoji: "🍰",
+        color: "from-purple-500 to-pink-600",
+        badgeBg: "bg-purple-100 text-purple-900",
+        formulaHint: "f(x) = √(g(x)). Syarat terdefinisi pada bilangan real (domain alami): ekspresi di dalam tanda akar tidak boleh negatif, yaitu g(x) ≥ 0. Nilai akar kuadrat utama selalu ≥ 0.",
+        description: "Selesaikan hidangan penutup pamungkas dengan menjaga syarat bilangan di dalam akar!",
+        svgIllustration: `
+          <svg viewBox="0 0 180 120" class="w-40 h-28">
+            <ellipse cx="90" cy="102" rx="64" ry="10" fill="#E2E8F0"/>
+            <polygon points="40,92 140,92 140,56 40,74" fill="#F472B6" stroke="#BE185D" stroke-width="2.5"/>
+            <polygon points="40,74 140,56 105,34 40,52" fill="#FBCFE8" stroke="#BE185D" stroke-width="2"/>
+            <line x1="40" y1="83" x2="140" y2="68" stroke="#FFF1F2" stroke-width="4"/>
+            <circle cx="88" cy="44" r="9" fill="#EF4444"/>
+            <path d="M88 35 Q94 25 100 28" stroke="#15803D" stroke-width="2.5" fill="none"/>
+          </svg>`,
+        questions: [
+          {
+            globalNum: 27,
+            type: "mc",
+            text: "Daerah asal (domain) alami dari fungsi irasional f(x) = √(3x - 12) agar menghasilkan bilangan real adalah ....",
+            options: [
+              "{x | x ≥ 4, x ∈ ℝ}",
+              "{x | x > 4, x ∈ ℝ}",
+              "{x | x ≤ 4, x ∈ ℝ}",
+              "{x | x ≥ -4, x ∈ ℝ}",
+              "{x | x ≥ 12, x ∈ ℝ}"
+            ],
+            correctIndex: 0,
+            explanation: "Syarat fungsi akar kuadrat terdefinisi pada bilangan real adalah bilangan di dalam akar ≥ 0:\n3x - 12 ≥ 0 ⟹ 3x ≥ 12 ⟹ x ≥ 4."
+          },
+          {
+            globalNum: 28,
+            type: "mc",
+            text: "Diketahui fungsi irasional g(x) = √(2x + 7) + 4. Nilai dari g(9) - g(1) adalah ....",
+            options: ["1", "2", "3", "5", "6"],
+            correctIndex: 1,
+            explanation: "Hitung masing-masing nilai:\ng(9) = √(2(9) + 7) + 4 = √25 + 4 = 5 + 4 = 9.\ng(1) = √(2(1) + 7) + 4 = √9 + 4 = 3 + 4 = 7.\nJadi g(9) - g(1) = 9 - 7 = 2."
+          },
+          {
+            globalNum: 29,
+            type: "mc",
+            text: "Daerah hasil (range) dari fungsi irasional f(x) = √(x - 5) + 2 untuk x ≥ 5 adalah ....",
+            options: [
+              "{y | y ≥ 0, y ∈ ℝ}",
+              "{y | y ≥ 2, y ∈ ℝ}",
+              "{y | y ≥ 5, y ∈ ℝ}",
+              "{y | y ≤ 2, y ∈ ℝ}",
+              "{y | y > 2, y ∈ ℝ}"
+            ],
+            correctIndex: 1,
+            explanation: "Karena nilai akar √(x - 5) ≥ 0 untuk setiap x ≥ 5, maka jika ditambah 2 diperoleh:\n√(x - 5) + 2 ≥ 0 + 2 ⟹ y ≥ 2."
+          },
+          {
+            globalNum: 30,
+            type: "essay",
+            text: "Waktu pemanggangan kue spesial (dalam menit) dimodelkan oleh fungsi irasional W(m) = 4√(m - 10) + 15, dengan m adalah massa adonan (dalam gram, m ≥ 10). Tentukan: (a) Domain alami fungsi W(m), dan (b) Waktu pemanggangan jika massa adonan m = 74 gram!",
+            officialAnswer: "(a) Syarat di dalam akar ≥ 0: m - 10 ≥ 0 ⟹ m ≥ 10. Jadi domain alaminya {m | m ≥ 10, m ∈ ℝ}.\n(b) Substitusi m = 74:\nW(74) = 4√(74 - 10) + 15 = 4√64 + 15 = 4(8) + 15 = 32 + 15 = 47 menit.",
+            keywords: ["10", "47", "64", "8"],
+            rubric: [
+              { score: 4, label: "4 Poin (Sempurna): Domain m ≥ 10 dan waktu pemanggangan 47 menit ditemukan dengan langkah lengkap." },
+              { score: 3, label: "3 Poin (Baik): Hasil akhir 47 menit benar namun penulisan syarat domain m ≥ 10 kurang tepat." },
+              { score: 2, label: "2 Poin (Cukup): Hanya menjawab domain m ≥ 10 dengan benar." },
+              { score: 1, label: "1 Poin (Kurang): Benar menghitung √64 = 8 namun keliru pada operasi perkalian/penjumlahan." },
+              { score: 0, label: "0 Poin: Tidak menjawab atau tidak relevan." }
+            ]
+          }
+        ]
+      }
+    ];
+
+    /* 8 PERTANYAAN REFLEKSI SISWA */
+    const REFLECTION_QUESTIONS = [
+      {
+        id: "ref1",
+        question: "1. Bagaimana tingkat pemahamanmu terhadap perbedaan ke-6 jenis fungsi (Konstanta, Linear, Kuadrat, Eksponen, Rasional, dan Irasional) setelah bermain game ini?",
+        options: ["Sangat Paham", "Paham", "Cukup Paham", "Perlu Belajar Lagi"]
+      },
+      {
+        id: "ref2",
+        question: "2. Materi fungsi manakah yang menurutmu paling menarik atau paling mudah dipahami dalam konteks memasak?",
+        options: ["Fungsi Konstanta & Linear", "Fungsi Kuadrat", "Fungsi Eksponen", "Fungsi Rasional & Irasional"]
+      },
+      {
+        id: "ref3",
+        question: "3. Bagian atau materi fungsi manakah yang terasa paling menantang dan membutuhkan ketelitian ekstra?",
+        options: ["Menentukan Domain & Asimtot (Rasional/Irasional)", "Menentukan Titik Puncak (Kuadrat)", "Menghitung Pertumbuhan/Peluruhan (Eksponen)", "Menyusun Langkah Soal Essay"]
+      },
+      {
+        id: "ref4",
+        question: "4. Apakah ilustrasi memasak di dapur membantu kamu membayangkan penerapan konsep fungsi matematika dalam kehidupan sehari-hari?",
+        options: ["Sangat Membantu", "Membantu", "Cukup Membantu", "Kurang Membantu"]
+      },
+      {
+        id: "ref5",
+        question: "5. Bagaimana strategi yang kamu gunakan saat menghadapi soal essay/uraian sebelum mengunci jawaban?",
+        options: ["Menghitung di kertas coretan & memeriksa ulang", "Langsung mengetik langkah demi langkah", "Melihat catatan resep rumus terlebih dahulu", "Mencoba menebak hasil akhirnya"]
+      },
+      {
+        id: "ref6",
+        question: "6. Seberapa bermanfaat fitur pembahasan langsung dan rubrik penilaian mandiri dalam memperbaiki pemahamanmu?",
+        options: ["Sangat Bermanfaat", "Bermanfaat", "Cukup Bermanfaat", "Biasa Saja"]
+      },
+      {
+        id: "ref7",
+        question: "7. Bagaimana perasaanmu selama menyelesaikan 6 level tantangan untuk meraih gelar Master Chef of Functions?",
+        options: ["Sangat Senang & Tertantang", "Senang & Antusias", "Cukup Menyenangkan", "Agak Kesulitan namun Seru"]
+      },
+      {
+        id: "ref8",
+        question: "8. Apa target atau rencana belajarmu selanjutnya setelah menyelesaikan petualangan matematika ini?",
+        options: ["Berlatih soal aplikasi fungsi lebih banyak", "Mengulang level yang skornya belum maksimal", "Membantu teman memahami materi fungsi", "Mempelajari materi komposisi & invers fungsi"]
+      }
+    ];
+
+    /* =========================================================================
+       2. STATE APLIKASI & PENYIMPANAN LOCALSTORAGE
+       ========================================================================= */
+    const STORAGE_KEY = "cooking_math_master_functions_v1";
+
+    let gameState = {
+      playerName: "",
+      unlockedLevel: 1, // 1 s.d. 6
+      completedLevels: [], // array id level yang selesai
+      // Menyimpan jawaban per globalNum (1..30):
+      // Untuk PG: { type: 'mc', selectedIndex: number, isCorrect: boolean, points: 0|3 }
+      // Untuk Essay: { type: 'essay', text: string, locked: boolean, points: 0..4 }
+      answers: {},
+      reflections: {}, // { ref1: { choice: "...", comment: "..." }, ... }
+      reflectionSubmitted: false,
+      soundEnabled: true
+    };
+
+    // State runtime sesi soal aktif
+    let activeLevelId = 1;
+    let activeQuestionIdx = 0; // index dalam level (0..n-1)
+    let tempSelectedMC = null;
+    let tempEssayReviewed = false;
+    let tempEssayLocked = false;
+    let tempEssayPoints = null;
+    let confirmCallback = null;
+
+    /* =========================================================================
+       3. WEB AUDIO API (EFEK SUARA DAPUR TANPA FILE EKSTERNAL)
+       ========================================================================= */
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+    }
+
+    function playSound(type) {
+      if (!gameState.soundEnabled) return;
+      try {
+        initAudio();
+        if (!audioCtx) return;
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === "click") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(680, now + 0.08);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        } else if (type === "correct") {
+          // Bunyi lonceng dapur "Ding-Ding!"
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(587.33, now); // D5
+          osc.frequency.setValueAtTime(880, now + 0.12); // A5
+          gain.gain.setValueAtTime(0.2, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+          osc.start(now);
+          osc.stop(now + 0.45);
+        } else if (type === "wrong") {
+          // Bunyi lembut "Buzz"
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(210, now);
+          osc.frequency.linearRampToValueAtTime(150, now + 0.28);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+          osc.start(now);
+          osc.stop(now + 0.3);
+        } else if (type === "levelup") {
+          // Fanfare sederhana
+          const notes = [523.25, 659.25, 783.99, 1046.50];
+          notes.forEach((freq, idx) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = "triangle";
+            o.connect(g);
+            g.connect(audioCtx.destination);
+            o.frequency.setValueAtTime(freq, now + idx * 0.11);
+            g.gain.setValueAtTime(0.18, now + idx * 0.11);
+            g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.11 + 0.35);
+            o.start(now + idx * 0.11);
+            o.stop(now + idx * 0.11 + 0.35);
+          });
+        }
+      } catch (e) {
+        // Abaikan jika browser memblokir audio
+      }
+    }
+
+    function toggleSound() {
+      gameState.soundEnabled = !gameState.soundEnabled;
+      document.getElementById("sound-icon").textContent = gameState.soundEnabled ? "🔊" : "🔇";
+      saveState();
+      if (gameState.soundEnabled) playSound("click");
+    }
+
+    /* =========================================================================
+       4. PERSISTENCE (LOCALSTORAGE) & PERHITUNGAN SKOR
+       ========================================================================= */
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(gameState));
+      } catch (e) {
+        console.warn("Gagal menyimpan ke localStorage:", e);
+      }
+      updateNavbarStats();
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          gameState = { ...gameState, ...parsed };
+        }
+      } catch (e) {
+        console.warn("Gagal memuat state:", e);
+      }
+    }
+
+    function calculateStats() {
+      let mcCorrect = 0;
+      let mcWrong = 0;
+      let mcPoints = 0;
+      let essayPoints = 0;
+
+      Object.values(gameState.answers).forEach(ans => {
+        if (ans.type === "mc") {
+          if (ans.isCorrect) {
+            mcCorrect++;
+            mcPoints += 3;
+          } else {
+            mcWrong++;
+          }
+        } else if (ans.type === "essay") {
+          essayPoints += Number(ans.points || 0);
+        }
+      });
+
+      const totalScore = mcPoints + essayPoints;
+      return { mcCorrect, mcWrong, mcPoints, essayPoints, totalScore };
+    }
+
+    function calculateLevelScore(levelId) {
+      const lvl = LEVELS_DATA.find(l => l.id === levelId);
+      if (!lvl) return { earned: 0, max: 0 };
+      let earned = 0;
+      let max = 0;
+      lvl.questions.forEach(q => {
+        max += q.type === "mc" ? 3 : 4;
+        const ans = gameState.answers[q.globalNum];
+        if (ans) earned += Number(ans.points || 0);
+      });
+      return { earned, max };
+    }
+
+    function getPredicate(score) {
+      if (score >= 90) {
+        return {
+          title: "Master Chef",
+          icon: "👑",
+          desc: "Luar biasa! Kamu menguasai seluruh 6 jenis fungsi matematika dengan ketepatan luar biasa layaknya Master Chef bintang lima!"
+        };
+      } else if (score >= 80) {
+        return {
+          title: "Chef Hebat",
+          icon: "🥇",
+          desc: "Hebat sekali! Pemahamanmu tentang berbagai fungsi matematika sudah sangat kuat. Sedikit polesan lagi menuju gelar Master Chef!"
+        };
+      } else if (score >= 70) {
+        return {
+          title: "Chef Berkembang",
+          icon: "🥈",
+          desc: "Bagus! Kamu sudah memahami dasar-dasar fungsi dengan baik. Terus berlatih pada soal domain dan grafik agar makin mahir."
+        };
+      } else {
+        return {
+          title: "Chef Pemula",
+          icon: "🥄",
+          desc: "Semangat terus, Koki! Setiap Master Chef memulai dari dapur dasar. Ulangi resep yang masih keliru untuk meningkatkan skormu!"
+        };
+      }
+    }
+
+    function updateNavbarStats() {
+      const navStats = document.getElementById("nav-stats");
+      const btnMenu = document.getElementById("btn-nav-menu");
+      if (gameState.playerName) {
+        navStats.classList.remove("hidden");
+        navStats.classList.add("flex");
+        document.getElementById("nav-player-name").textContent = gameState.playerName;
+        const { totalScore } = calculateStats();
+        document.getElementById("nav-score").textContent = totalScore;
+      } else {
+        navStats.classList.add("hidden");
+        navStats.classList.remove("flex");
+      }
+
+      const activeScreen = getActiveScreen();
+      if (gameState.playerName && activeScreen !== "intro") {
+        btnMenu.classList.remove("hidden");
+      } else {
+        btnMenu.classList.add("hidden");
+      }
+    }
+
+    /* =========================================================================
+       5. NAVIGASI LAYAR & HALAMAN PEMBUKA
+       ========================================================================= */
+    function getActiveScreen() {
+      const screens = ["intro", "menu", "game", "reflection", "result"];
+      for (const s of screens) {
+        const el = document.getElementById(`screen-${s}`);
+        if (el && !el.classList.contains("hidden")) return s;
+      }
+      return "intro";
+    }
+
+    function showScreen(screenName) {
+      const screens = ["intro", "menu", "game", "reflection", "result"];
+      screens.forEach(s => {
+        document.getElementById(`screen-${s}`).classList.add("hidden");
+      });
+      document.getElementById(`screen-${screenName}`).classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      updateNavbarStats();
+
+      if (screenName === "menu") renderMenu();
+      if (screenName === "reflection") renderReflectionForm();
+      if (screenName === "result") renderResultPage();
+    }
+
+    function goHome() {
+      playSound("click");
+      if (gameState.playerName) {
+        showScreen("menu");
+      } else {
+        showScreen("intro");
+      }
+    }
+
+    function toggleInstructions(show) {
+      playSound("click");
+      const modal = document.getElementById("modal-instructions");
+      if (show) modal.classList.remove("hidden");
+      else modal.classList.add("hidden");
+    }
+
+    function startGame() {
+      const input = document.getElementById("input-player-name");
+      const name = input.value.trim();
+      const err = document.getElementById("name-error");
+
+      if (!name) {
+        err.classList.remove("hidden");
+        input.focus();
+        playSound("wrong");
+        return;
+      }
+
+      err.classList.add("hidden");
+      gameState.playerName = name;
+      saveState();
+      playSound("levelup");
+      showScreen("menu");
+    }
+
+    function resumeSavedGame() {
+      playSound("click");
+      if (gameState.reflectionSubmitted) {
+        showScreen("result");
+      } else if (gameState.completedLevels.length === 6) {
+        showScreen("reflection");
+      } else {
+        showScreen("menu");
+      }
+    }
+
+    /* =========================================================================
+       6. MENU UTAMA (PETA 6 LEVEL DAPUR)
+       ========================================================================= */
+    function renderMenu() {
+      document.getElementById("menu-player-name").textContent = gameState.playerName;
+      const { totalScore } = calculateStats();
+      const doneCount = gameState.completedLevels.length;
+      const pct = Math.round((doneCount / 6) * 100);
+
+      document.getElementById("menu-total-score").textContent = totalScore;
+      document.getElementById("menu-levels-done").textContent = doneCount;
+      document.getElementById("menu-progress-pct").textContent = `${pct}%`;
+      document.getElementById("menu-progress-bar").style.width = `${pct}%`;
+
+      const completeBanner = document.getElementById("all-levels-complete-banner");
+      if (doneCount === 6) {
+        completeBanner.classList.remove("hidden");
+      } else {
+        completeBanner.classList.add("hidden");
+      }
+
+      const grid = document.getElementById("levels-grid");
+      grid.innerHTML = "";
+
+      LEVELS_DATA.forEach(lvl => {
+        const isCompleted = gameState.completedLevels.includes(lvl.id);
+        const isUnlocked = lvl.id <= gameState.unlockedLevel;
+        const { earned, max } = calculateLevelScore(lvl.id);
+        const mcCount = lvl.questions.filter(q => q.type === "mc").length;
+        const essayCount = lvl.questions.filter(q => q.type === "essay").length;
+
+        const card = document.createElement("div");
+        card.className = `rounded-3xl border-4 transition-all overflow-hidden flex flex-col justify-between ${
+          isCompleted
+            ? "bg-white border-emerald-400 shadow-lg"
+            : isUnlocked
+            ? "bg-white border-amber-300 shadow-lg hover:-translate-y-1"
+            : "bg-slate-100/90 border-slate-300 opacity-80"
+        }`;
+
+        let statusBadge = "";
+        if (isCompleted) {
+          statusBadge = `<span class="bg-emerald-500 text-white text-xs font-extrabold px-3 py-1 rounded-full">✅ Selesai</span>`;
+        } else if (isUnlocked) {
+          statusBadge = `<span class="bg-orange-500 text-white text-xs font-extrabold px-3 py-1 rounded-full animate-pulse">🔥 Terbuka</span>`;
+        } else {
+          statusBadge = `<span class="bg-slate-500 text-white text-xs font-extrabold px-3 py-1 rounded-full">🔒 Terkunci</span>`;
+        }
+
+        card.innerHTML = `
+          <div>
+            <!-- Header Kartu Level -->
+            <div class="bg-gradient-to-r ${isUnlocked ? lvl.color : "from-slate-400 to-slate-500"} p-4 text-white flex items-center justify-between">
+              <span class="font-display font-bold text-sm tracking-wide bg-black/20 px-3 py-1 rounded-full">
+                LEVEL ${lvl.id}
+              </span>
+              ${statusBadge}
+            </div>
+
+            <!-- Ilustrasi Makanan & Info -->
+            <div class="p-5">
+              <div class="flex items-center justify-center bg-amber-50/80 rounded-2xl p-2 border border-amber-200 mb-3 ${!isUnlocked ? "grayscale" : ""}">
+                ${lvl.svgIllustration}
+              </div>
+
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-lg ${lvl.badgeBg}">
+                  ${lvl.emoji} ${lvl.dishName}
+                </span>
+                <span class="text-xs font-bold text-amber-800">
+                  Skor: <strong>${earned}/${max}</strong>
+                </span>
+              </div>
+
+              <h3 class="font-display font-bold text-xl text-amber-950 mt-1">
+                ${lvl.title}
+              </h3>
+              <p class="text-xs sm:text-sm text-amber-800 mt-1 leading-relaxed">
+                ${lvl.description}
+              </p>
+
+              <div class="mt-3 flex gap-2 text-[11px] font-bold text-amber-900">
+                <span class="bg-amber-100 px-2.5 py-1 rounded-lg">📝 ${mcCount} PG</span>
+                <span class="bg-sky-100 text-sky-900 px-2.5 py-1 rounded-lg">✍️ ${essayCount} Essay</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="px-5 pb-5">
+            ${
+              isUnlocked
+                ? `<button onclick="openLevel(${lvl.id})"
+                    class="btn-game w-full ${
+                      isCompleted
+                        ? "bg-emerald-500 hover:bg-emerald-600 text-white"
+                        : "bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white"
+                    } font-display font-bold py-3 px-4 rounded-2xl text-sm sm:text-base">
+                    ${isCompleted ? "🔄 Mainkan Ulang Resep" : "👨‍🍳 Mulai Memasak Level " + lvl.id}
+                  </button>`
+                : `<button disabled
+                    class="w-full bg-slate-300 text-slate-600 font-display font-bold py-3 px-4 rounded-2xl text-sm cursor-not-allowed">
+                    🔒 Selesaikan Level ${lvl.id - 1} Dahulu
+                  </button>`
+            }
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function goToReflectionOrResult() {
+      playSound("click");
+      if (gameState.reflectionSubmitted) {
+        showScreen("result");
+      } else {
+        showScreen("reflection");
+      }
+    }
+
+    /* =========================================================================
+       7. GAMEPLAY: SOAL PILIHAN GANDA & ESSAY
+       ========================================================================= */
+    function openLevel(levelId) {
+      playSound("click");
+      activeLevelId = levelId;
+      activeQuestionIdx = 0;
+      showScreen("game");
+      renderCurrentQuestion();
+    }
+
+    function confirmExitLevel() {
+      playSound("click");
+      openConfirmModal(
+        "🍳",
+        "Kembali ke Peta Dapur?",
+        "Progres jawaban yang sudah Anda cek atau kunci tetap tersimpan otomatis.",
+        () => showScreen("menu")
+      );
+    }
+
+    function setChefMood(icon, text, bounce = false) {
+      const iconEl = document.getElementById("chef-mood-icon");
+      const textEl = document.getElementById("chef-mood-text");
+      iconEl.textContent = icon;
+      textEl.textContent = text;
+      if (bounce) {
+        iconEl.classList.remove("animate-chef-happy");
+        void iconEl.offsetWidth;
+        iconEl.classList.add("animate-chef-happy");
+      }
+    }
+
+    function renderCurrentQuestion() {
+      const lvl = LEVELS_DATA.find(l => l.id === activeLevelId);
+      const q = lvl.questions[activeQuestionIdx];
+      const savedAns = gameState.answers[q.globalNum];
+
+      // Update Header Level
+      document.getElementById("game-level-badge").textContent = `LEVEL ${lvl.id}`;
+      document.getElementById("game-level-title").textContent = `${lvl.title}: ${lvl.dishName}`;
+      document.getElementById("game-question-type-badge").textContent =
+        q.type === "mc" ? "Pilihan Ganda • 3 Poin" : "Soal Essay • Maks 4 Poin";
+
+      document.getElementById("game-q-current").textContent = activeQuestionIdx + 1;
+      document.getElementById("game-q-total").textContent = lvl.questions.length;
+      document.getElementById("question-global-num").textContent = q.globalNum;
+      document.getElementById("question-text").innerHTML = q.text.replace(/\n/g, "<br/>");
+      document.getElementById("game-formula-hint").textContent = lvl.formulaHint;
+      document.getElementById("game-food-illustration").innerHTML = lvl.svgIllustration;
+
+      // Render Titik Indikator Soal Level
+      const dotsContainer = document.getElementById("game-q-dots");
+      dotsContainer.innerHTML = "";
+      lvl.questions.forEach((item, idx) => {
+        const ans = gameState.answers[item.globalNum];
+        let dotColor = "bg-amber-200";
+        if (idx === activeQuestionIdx) dotColor = "bg-orange-500 ring-2 ring-orange-300";
+        else if (ans) {
+          if (item.type === "mc") dotColor = ans.isCorrect ? "bg-emerald-500" : "bg-red-400";
+          else dotColor = "bg-sky-500";
+        }
+        const dot = document.createElement("span");
+        dot.className = `w-3 h-3 rounded-full transition-all ${dotColor}`;
+        dotsContainer.appendChild(dot);
+      });
+
+      // Reset visibilitas area PG & Essay
+      const mcArea = document.getElementById("mc-area");
+      const essayArea = document.getElementById("essay-area");
+      const mcFeedbackBox = document.getElementById("mc-feedback-box");
+      const btnSubmitMC = document.getElementById("btn-submit-mc");
+      const btnReviewEssay = document.getElementById("btn-review-essay");
+      const btnLockEssay = document.getElementById("btn-lock-essay");
+      const btnNext = document.getElementById("btn-next-question");
+      const helperMsg = document.getElementById("game-helper-msg");
+
+      mcFeedbackBox.classList.add("hidden");
+      btnSubmitMC.classList.add("hidden");
+      btnReviewEssay.classList.add("hidden");
+      btnLockEssay.classList.add("hidden");
+      btnNext.classList.add("hidden");
+
+      btnNext.textContent =
+        activeQuestionIdx === lvl.questions.length - 1
+          ? "Selesaikan Level Ini 🎉"
+          : "Lanjut Soal Berikutnya →";
+
+      if (q.type === "mc") {
+        // ---- MODE PILIHAN GANDA ----
+        mcArea.classList.remove("hidden");
+        essayArea.classList.add("hidden");
+
+        tempSelectedMC = savedAns ? savedAns.selectedIndex : null;
+        const letters = ["A", "B", "C", "D", "E"];
+        mcArea.innerHTML = "";
+
+        q.options.forEach((optText, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.id = `mc-opt-${idx}`;
+          btn.disabled = Boolean(savedAns);
+
+          let styleClass =
+            "bg-white hover:bg-amber-50 border-amber-300 text-amber-950";
+
+          if (savedAns) {
+            if (idx === q.correctIndex) {
+              styleClass = "bg-emerald-100 border-emerald-500 text-emerald-950 font-extrabold";
+            } else if (idx === savedAns.selectedIndex && !savedAns.isCorrect) {
+              styleClass = "bg-red-100 border-red-500 text-red-950";
+            } else {
+              styleClass = "bg-slate-50 border-slate-200 text-slate-500";
+            }
+          }
+
+          btn.className = `w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 transition-all flex items-center gap-3 font-bold text-sm sm:text-base ${styleClass}`;
+          btn.innerHTML = `
+            <span class="w-8 h-8 rounded-xl flex items-center justify-center font-display font-bold text-sm shrink-0 ${
+              savedAns && idx === q.correctIndex
+                ? "bg-emerald-500 text-white"
+                : savedAns && idx === savedAns.selectedIndex && !savedAns.isCorrect
+                ? "bg-red-500 text-white"
+                : "bg-amber-200 text-amber-950"
+            }">${letters[idx]}</span>
+            <span class="flex-1">${optText}</span>
+          `;
+
+          if (!savedAns) {
+            btn.onclick = () => selectMCOption(idx);
+          }
+
+          mcArea.appendChild(btn);
+        });
+
+        if (savedAns) {
+          showMCFeedback(q, savedAns.isCorrect);
+          btnNext.classList.remove("hidden");
+          helperMsg.textContent = "Soal ini sudah dijawab. Klik Lanjut untuk meneruskan.";
+          setChefMood(savedAns.isCorrect ? "🤩" : "🧐", savedAns.isCorrect ? "Masakan sempurna!" : "Pelajari pembahasannya ya!");
+        } else {
+          btnSubmitMC.classList.remove("hidden");
+          helperMsg.textContent = "Pilih opsi A, B, C, D, atau E lalu klik 'Cek Jawaban'.";
+          setChefMood("👨‍🍳", "Pilih bahan jawaban yang tepat!");
+        }
+      } else {
+        // ---- MODE ESSAY ----
+        mcArea.classList.add("hidden");
+        essayArea.classList.remove("hidden");
+
+        const essayInput = document.getElementById("essay-input");
+        const reviewBox = document.getElementById("essay-review-box");
+        const rubricBox = document.getElementById("essay-rubric-box");
+
+        reviewBox.classList.add("hidden");
+        rubricBox.classList.add("hidden");
+
+        if (savedAns && savedAns.locked) {
+          essayInput.value = savedAns.text;
+          essayInput.disabled = true;
+          tempEssayLocked = true;
+          tempEssayPoints = savedAns.points;
+          renderEssayRubricPanel(q, savedAns.text, savedAns.points);
+          btnNext.classList.remove("hidden");
+          helperMsg.textContent = `Nilai rubrik tersimpan: ${savedAns.points}/4 poin.`;
+          setChefMood("📝", "Jawaban essay telah dinilai!");
+        } else {
+          essayInput.value = savedAns ? savedAns.text : "";
+          essayInput.disabled = false;
+          tempEssayReviewed = false;
+          tempEssayLocked = false;
+          tempEssayPoints = null;
+
+          btnReviewEssay.classList.remove("hidden");
+          btnLockEssay.classList.remove("hidden");
+          helperMsg.textContent = "Tulis jawabanmu, klik 'Periksa Kembali', lalu 'Kunci & Nilai Jawaban'.";
+          setChefMood("✍️", "Tuliskan langkah penyelesaianmu!");
+        }
+      }
+    }
+
+    function selectMCOption(idx) {
+      playSound("click");
+      tempSelectedMC = idx;
+      const lvl = LEVELS_DATA.find(l => l.id === activeLevelId);
+      const q = lvl.questions[activeQuestionIdx];
+
+      q.options.forEach((_, i) => {
+        const btn = document.getElementById(`mc-opt-${i}`);
+        if (!btn) return;
+        const badge = btn.querySelector("span:first-child");
+        if (i === idx) {
+          btn.className =
+            "w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 transition-all flex items-center gap-3 font-bold text-sm sm:text-base bg-orange-100 border-orange-500 text-amber-950 ring-2 ring-orange-200";
+          badge.className =
+            "w-8 h-8 rounded-xl flex items-center justify-center font-display font-bold text-sm shrink-0 bg-orange-500 text-white";
+        } else {
+          btn.className =
+            "w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 transition-all flex items-center gap-3 font-bold text-sm sm:text-base bg-white hover:bg-amber-50 border-amber-300 text-amber-950";
+          badge.className =
+            "w-8 h-8 rounded-xl flex items-center justify-center font-display font-bold text-sm shrink-0 bg-amber-200 text-amber-950";
+        }
+      });
+    }
+
+    function submitMC() {
+      const helperMsg = document.getElementById("game-helper-msg");
+      if (tempSelectedMC === null) {
+        playSound("wrong");
+        helperMsg.innerHTML = `<span class="text-red-600">⚠️ Pilih salah satu opsi (A–E) terlebih dahulu!</span>`;
+        return;
+      }
+
+      const lvl = LEVELS_DATA.find(l => l.id === activeLevelId);
+      const q = lvl.questions[activeQuestionIdx];
+      const isCorrect = tempSelectedMC === q.correctIndex;
+
+      gameState.answers[q.globalNum] = {
+        type: "mc",
+        selectedIndex: tempSelectedMC,
+        isCorrect: isCorrect,
+        points: isCorrect ? 3 : 0
+      };
+      saveState();
+
+      if (isCorrect) {
+        playSound("correct");
+        setChefMood("🤩", "Benar! +3 Poin ditambahkan!", true);
+      } else {
+        playSound("wrong");
+        setChefMood("😅", "Ups! Cek pembahasannya yuk!", false);
+      }
+
+      // Kunci tombol opsi & tandai warna benar/salah
+      const letters = ["A", "B", "C", "D", "E"];
+      q.options.forEach((_, i) => {
+        const btn = document.getElementById(`mc-opt-${i}`);
+        btn.disabled = true;
+        const badge = btn.querySelector("span:first-child");
+        if (i === q.correctIndex) {
+          btn.className =
+            "w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 flex items-center gap-3 font-extrabold text-sm sm:text-base bg-emerald-100 border-emerald-500 text-emerald-950";
+          badge.className =
+            "w-8 h-8 rounded-xl flex items-center justify-center font-display font-bold text-sm shrink-0 bg-emerald-500 text-white";
+        } else if (i === tempSelectedMC && !isCorrect) {
+          btn.className =
+            "w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 flex items-center gap-3 font-bold text-sm sm:text-base bg-red-100 border-red-500 text-red-950";
+          badge.className =
+            "w-8 h-8 rounded-xl flex items-center justify-center font-display font-bold text-sm shrink-0 bg-red-500 text-white";
+        } else {
+          btn.className =
+            "w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 flex items-center gap-3 font-bold text-sm sm:text-base bg-slate-50 border-slate-200 text-slate-400";
+        }
+      });
+
+      showMCFeedback(q, isCorrect);
+      document.getElementById("btn-submit-mc").classList.add("hidden");
+      document.getElementById("btn-next-question").classList.remove("hidden");
+      helperMsg.textContent = "Klik tombol Lanjut untuk melanjutkan petualangan!";
+    }
+
+    function showMCFeedback(q, isCorrect) {
+      const box = document.getElementById("mc-feedback-box");
+      const icon = document.getElementById("mc-feedback-icon");
+      const title = document.getElementById("mc-feedback-title");
+      const subtitle = document.getElementById("mc-feedback-subtitle");
+      const exp = document.getElementById("mc-feedback-explanation");
+      const letters = ["A", "B", "C", "D", "E"];
+
+      box.classList.remove("hidden", "bg-emerald-50", "border-emerald-400", "bg-red-50", "border-red-400");
+
+      if (isCorrect) {
+        box.classList.add("bg-emerald-50", "border-emerald-400");
+        icon.textContent = "🎉";
+        title.className = "font-display font-bold text-lg text-emerald-800";
+        title.textContent = "Jawaban Benar! (+3 Poin)";
+        subtitle.className = "text-sm font-bold text-emerald-700 mt-0.5";
+        subtitle.textContent = `Tepat sekali! Jawabannya adalah ${letters[q.correctIndex]}. ${q.options[q.correctIndex]}`;
+      } else {
+        box.classList.add("bg-red-50", "border-red-400");
+        icon.textContent = "🍳";
+        title.className = "font-display font-bold text-lg text-red-800";
+        title.textContent = "Kurang Tepat! (0 Poin)";
+        subtitle.className = "text-sm font-bold text-red-700 mt-0.5";
+        subtitle.textContent = `Jawaban yang benar adalah ${letters[q.correctIndex]}. ${q.options[q.correctIndex]}`;
+      }
+
+      exp.innerHTML = q.explanation.replace(/\n/g, "<br/>");
+    }
+
+    /* ---- LOGIKA ESSAY: PERIKSA KEMBALI + KUNCI & RUBRIK PENILAIAN ---- */
+    function reviewEssay() {
+      const essayInput = document.getElementById("essay-input");
+      const text = essayInput.value.trim();
+      const helperMsg = document.getElementById("game-helper-msg");
+
+      if (!text) {
+        playSound("wrong");
+        helperMsg.innerHTML = `<span class="text-red-600">⚠️ Tuliskan jawabanmu terlebih dahulu sebelum memeriksa kembali!</span>`;
+        essayInput.focus();
+        return;
+      }
+
+      playSound("click");
+      tempEssayReviewed = true;
+      const reviewBox = document.getElementById("essay-review-box");
+      reviewBox.classList.remove("hidden");
+      essayInput.focus();
+      setChefMood("🔍", "Silakan cek kembali hitunganmu!");
+      helperMsg.textContent = "Silakan edit jika ada yang keliru, atau klik 'Kunci & Nilai Jawaban'.";
+    }
+
+    function evaluateEssaySuggestion(q, studentText) {
+      const clean = studentText.toLowerCase().replace(/\s+/g, " ");
+      if (!clean || clean.length < 3) return 0;
+
+      let matched = 0;
+      q.keywords.forEach(kw => {
+        if (clean.includes(kw.toLowerCase())) matched++;
+      });
+
+      const ratio = matched / q.keywords.length;
+      if (ratio >= 0.75 && clean.length >= 15) return 4;
+      if (ratio >= 0.5) return 3;
+      if (ratio >= 0.25 || clean.length >= 12) return 2;
+      return 1;
+    }
+
+    function lockEssay() {
+      const essayInput = document.getElementById("essay-input");
+      const text = essayInput.value.trim();
+      const helperMsg = document.getElementById("game-helper-msg");
+
+      if (!text) {
+        playSound("wrong");
+        helperMsg.innerHTML = `<span class="text-red-600">⚠️ Kolom jawaban essay tidak boleh kosong!</span>`;
+        essayInput.focus();
+        return;
+      }
+
+      playSound("correct");
+      const lvl = LEVELS_DATA.find(l => l.id === activeLevelId);
+      const q = lvl.questions[activeQuestionIdx];
+
+      essayInput.disabled = true;
+      tempEssayLocked = true;
+      document.getElementById("essay-review-box").classList.add("hidden");
+      document.getElementById("btn-review-essay").classList.add("hidden");
+      document.getElementById("btn-lock-essay").classList.add("hidden");
+
+      const suggestedScore = evaluateEssaySuggestion(q, text);
+      tempEssayPoints = suggestedScore;
+
+      gameState.answers[q.globalNum] = {
+        type: "essay",
+        text: text,
+        locked: true,
+        points: suggestedScore
+      };
+      saveState();
+
+      renderEssayRubricPanel(q, text, suggestedScore);
+      document.getElementById("btn-next-question").classList.remove("hidden");
+      setChefMood("📋", "Bandingkan jawabanmu dengan rubrik!", true);
+      helperMsg.textContent = "Pilih skor rubrik (0–4 poin) di atas jika ingin menyesuaikan, lalu klik Lanjut.";
+    }
+
+    function renderEssayRubricPanel(q, studentText, selectedScore) {
+      const rubricBox = document.getElementById("essay-rubric-box");
+      rubricBox.classList.remove("hidden");
+
+      document.getElementById("essay-official-answer").innerHTML =
+        q.officialAnswer.replace(/\n/g, "<br/>");
+
+      const autoSuggested = evaluateEssaySuggestion(q, studentText);
+      document.getElementById("essay-auto-suggestion").textContent =
+        `Deteksi Otomatis: ${autoSuggested} Poin`;
+
+      const container = document.getElementById("rubric-options");
+      container.innerHTML = "";
+
+      q.rubric.forEach(item => {
+        const isSelected = Number(selectedScore) === item.score;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `w-full text-left p-3 rounded-xl border-2 transition-all text-xs sm:text-sm font-bold flex items-center gap-2.5 ${
+          isSelected
+            ? "bg-emerald-600 border-emerald-700 text-white shadow"
+            : "bg-white hover:bg-amber-50 border-amber-300 text-amber-950"
+        }`;
+        btn.innerHTML = `
+          <span class="w-7 h-7 rounded-lg flex items-center justify-center font-display font-bold shrink-0 ${
+            isSelected ? "bg-white text-emerald-700" : "bg-amber-200 text-amber-950"
+          }">${item.score}</span>
+          <span>${item.label}</span>
+        `;
+        btn.onclick = () => selectEssayRubricScore(q.globalNum, item.score);
+        container.appendChild(btn);
+      });
+    }
+
+    function selectEssayRubricScore(globalNum, score) {
+      playSound("click");
+      tempEssayPoints = score;
+      if (gameState.answers[globalNum]) {
+        gameState.answers[globalNum].points = score;
+        saveState();
+      }
+      const lvl = LEVELS_DATA.find(l => l.id === activeLevelId);
+      const q = lvl.questions[activeQuestionIdx];
+      renderEssayRubricPanel(q, gameState.answers[globalNum].text, score);
+      document.getElementById("game-helper-msg").textContent = `Nilai rubrik diperbarui: ${score}/4 poin.`;
+    }
+
+    function nextQuestion() {
+      playSound("click");
+      const lvl = LEVELS_DATA.find(l => l.id === activeLevelId);
+
+      if (activeQuestionIdx < lvl.questions.length - 1) {
+        activeQuestionIdx++;
+        renderCurrentQuestion();
+      } else {
+        // Selesai Level Ini!
+        if (!gameState.completedLevels.includes(lvl.id)) {
+          gameState.completedLevels.push(lvl.id);
+        }
+        if (lvl.id < 6 && gameState.unlockedLevel < lvl.id + 1) {
+          gameState.unlockedLevel = lvl.id + 1;
+        }
+        saveState();
+        playSound("levelup");
+        openLevelCompleteModal(lvl);
+      }
+    }
+
+    function openLevelCompleteModal(lvl) {
+      const { earned, max } = calculateLevelScore(lvl.id);
+      const { totalScore } = calculateStats();
+
+      document.getElementById("lvl-done-emoji").textContent = lvl.emoji;
+      document.getElementById("lvl-done-title").textContent = `Level ${lvl.id}: ${lvl.title} Selesai!`;
+      document.getElementById("lvl-done-desc").textContent = `Hidangan "${lvl.dishName}" berhasil disajikan dengan lezat!`;
+      document.getElementById("lvl-done-score").textContent = `${earned} / ${max}`;
+      document.getElementById("lvl-done-total").textContent = `${totalScore} / 100`;
+
+      const nextBtn = document.getElementById("btn-next-level-modal");
+      if (lvl.id < 6) {
+        nextBtn.textContent = `Buka Level ${lvl.id + 1} →`;
+      } else {
+        nextBtn.textContent = "📝 Lanjut ke Refleksi →";
+      }
+
+      document.getElementById("modal-level-complete").classList.remove("hidden");
+    }
+
+    function closeLevelCompleteAndMenu() {
+      playSound("click");
+      document.getElementById("modal-level-complete").classList.add("hidden");
+      showScreen("menu");
+    }
+
+    function startNextUnlockedLevel() {
+      playSound("click");
+      document.getElementById("modal-level-complete").classList.add("hidden");
+      if (activeLevelId < 6) {
+        openLevel(activeLevelId + 1);
+      } else {
+        showScreen("reflection");
+      }
+    }
+
+    /* =========================================================================
+       8. HALAMAN REFLEKSI (8 PERTANYAAN)
+       ========================================================================= */
+    function renderReflectionForm() {
+      const container = document.getElementById("reflection-questions-container");
+      container.innerHTML = "";
+
+      REFLECTION_QUESTIONS.forEach(rq => {
+        const saved = gameState.reflections[rq.id] || { choice: "", comment: "" };
+
+        const card = document.createElement("div");
+        card.className = "bg-amber-50/70 border-2 border-amber-200 rounded-2xl p-4 sm:p-5 space-y-3";
+
+        let optionsHtml = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">`;
+        rq.options.forEach((opt, idx) => {
+          const checked = saved.choice === opt ? "checked" : "";
+          optionsHtml += `
+            <label class="cursor-pointer flex items-center gap-2.5 bg-white hover:bg-amber-100/70 border-2 border-amber-200 has-[:checked]:border-orange-500 has-[:checked]:bg-orange-50 p-3 rounded-xl text-xs sm:text-sm font-bold text-amber-950 transition">
+              <input type="radio" name="${rq.id}" value="${opt}" ${checked} required class="accent-orange-500 w-4 h-4" />
+              <span>${opt}</span>
+            </label>
+          `;
+        });
+        optionsHtml += `</div>`;
+
+        card.innerHTML = `
+          <p class="font-display font-bold text-base sm:text-lg text-amber-950">${rq.question}</p>
+          ${optionsHtml}
+          <div>
+            <label class="block text-xs font-bold text-amber-800 mb-1">💬 Komentar / Catatan Tambahan Siswa (Opsional):</label>
+            <textarea
+              id="comment-${rq.id}"
+              rows="2"
+              placeholder="Tuliskan pendapat atau pengalamanmu di sini..."
+              class="w-full p-3 rounded-xl border-2 border-amber-200 focus:border-orange-400 outline-none text-xs sm:text-sm bg-white text-amber-950"
+            >${saved.comment || ""}</textarea>
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    function submitReflection(event) {
+      event.preventDefault();
+      playSound("levelup");
+
+      REFLECTION_QUESTIONS.forEach(rq => {
+        const selectedRadio = document.querySelector(`input[name="${rq.id}"]:checked`);
+        const commentEl = document.getElementById(`comment-${rq.id}`);
+        gameState.reflections[rq.id] = {
+          choice: selectedRadio ? selectedRadio.value : "-",
+          comment: commentEl ? commentEl.value.trim() : ""
+        };
+      });
+
+      gameState.reflectionSubmitted = true;
+      saveState();
+      showScreen("result");
+    }
+
+    /* =========================================================================
+       9. HALAMAN HASIL & SERTIFIKAT AKHIR
+       ========================================================================= */
+    function renderResultPage() {
+      const { mcCorrect, mcWrong, mcPoints, essayPoints, totalScore } = calculateStats();
+      const pred = getPredicate(totalScore);
+
+      document.getElementById("res-player-name").textContent = gameState.playerName || "Chef";
+      document.getElementById("res-total-score").textContent = totalScore;
+      document.getElementById("res-mc-correct").textContent = mcCorrect;
+      document.getElementById("res-mc-points").textContent = mcPoints;
+      document.getElementById("res-mc-wrong").textContent = mcWrong;
+      document.getElementById("res-essay-points").textContent = essayPoints;
+      document.getElementById("res-levels-completed").textContent = gameState.completedLevels.length;
+
+      document.getElementById("res-predicate-icon").textContent = pred.icon;
+      document.getElementById("res-predicate-title").textContent = pred.title;
+      document.getElementById("res-predicate-desc").textContent = pred.desc;
+
+      // Daftar Level yang Berhasil Diselesaikan
+      const levelsList = document.getElementById("res-levels-list");
+      levelsList.innerHTML = "";
+      LEVELS_DATA.forEach(lvl => {
+        const done = gameState.completedLevels.includes(lvl.id);
+        const { earned, max } = calculateLevelScore(lvl.id);
+        const item = document.createElement("div");
+        item.className = `p-3.5 rounded-2xl border-2 flex items-center justify-between gap-2 ${
+          done ? "bg-emerald-50/70 border-emerald-300" : "bg-slate-50 border-slate-200"
+        }`;
+        item.innerHTML = `
+          <div class="flex items-center gap-2.5">
+            <span class="text-2xl">${lvl.emoji}</span>
+            <div>
+              <div class="text-xs font-extrabold text-amber-800">Level ${lvl.id} ${done ? "✅" : "⏳"}</div>
+              <div class="font-display font-bold text-sm text-amber-950">${lvl.title}</div>
+            </div>
+          </div>
+          <div class="font-display font-bold text-sm text-emerald-700 bg-white px-2.5 py-1 rounded-xl border border-emerald-200">
+            ${earned}/${max}
+          </div>
+        `;
+        levelsList.appendChild(item);
+      });
+
+      // Ringkasan Hasil Refleksi
+      const refContainer = document.getElementById("res-reflection-summary");
+      refContainer.innerHTML = "";
+      REFLECTION_QUESTIONS.forEach(rq => {
+        const ans = gameState.reflections[rq.id] || { choice: "Belum diisi", comment: "" };
+        const box = document.createElement("div");
+        box.className = "bg-white p-3.5 rounded-2xl border border-amber-200 text-xs sm:text-sm";
+        box.innerHTML = `
+          <p class="font-bold text-amber-950">${rq.question}</p>
+          <p class="mt-1 text-orange-700 font-extrabold">Pilihan: ${ans.choice}</p>
+          ${
+            ans.comment
+              ? `<p class="mt-1 text-amber-800 italic bg-amber-50 p-2 rounded-lg">"${ans.comment}"</p>`
+              : ""
+          }
+        `;
+        refContainer.appendChild(box);
+      });
+    }
+
+    /* =========================================================================
+       10. MODAL KONFIRMASI & RESET MAIN KEMBALI
+       ========================================================================= */
+    function openConfirmModal(icon, title, message, onConfirm) {
+      document.getElementById("confirm-icon").textContent = icon;
+      document.getElementById("confirm-title").textContent = title;
+      document.getElementById("confirm-message").textContent = message;
+      confirmCallback = onConfirm;
+      document.getElementById("modal-confirm").classList.remove("hidden");
+    }
+
+    function closeConfirmModal() {
+      document.getElementById("modal-confirm").classList.add("hidden");
+      confirmCallback = null;
+    }
+
+    document.getElementById("confirm-yes-btn").addEventListener("click", () => {
+      playSound("click");
+      const cb = confirmCallback;
+      closeConfirmModal();
+      if (typeof cb === "function") cb();
+    });
+
+    function openResetConfirm() {
+      playSound("click");
+      openConfirmModal(
+        "🔄",
+        "Mulai Petualangan Baru?",
+        "Semua skor, jawaban, dan progres level saat ini akan direset agar Anda dapat bermain kembali dari awal.",
+        resetAllGameData
+      );
+    }
+
+    function resetAllGameData() {
+      const keepSound = gameState.soundEnabled;
+      localStorage.removeItem(STORAGE_KEY);
+      gameState = {
+        playerName: "",
+        unlockedLevel: 1,
+        completedLevels: [],
+        answers: {},
+        reflections: {},
+        reflectionSubmitted: false,
+        soundEnabled: keepSound
+      };
+      document.getElementById("input-player-name").value = "";
+      document.getElementById("saved-progress-banner").classList.add("hidden");
+      updateNavbarStats();
+      showScreen("intro");
+    }
+
+    /* =========================================================================
+       11. INISIALISASI SAAT HALAMAN DIMUAT
+       ========================================================================= */
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      document.getElementById("sound-icon").textContent = gameState.soundEnabled ? "🔊" : "🔇";
+
+      if (gameState.playerName) {
+        document.getElementById("input-player-name").value = gameState.playerName;
+        const { totalScore } = calculateStats();
+        const banner = document.getElementById("saved-progress-banner");
+        banner.classList.remove("hidden");
+        document.getElementById("saved-progress-desc").textContent =
+          `Koki: ${gameState.playerName} • ${gameState.completedLevels.length}/6 Level Selesai • Skor: ${totalScore}/100`;
+      }
+
+      updateNavbarStats();
+    });
+  </script>
+</body>
+</html>
+```
